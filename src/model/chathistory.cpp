@@ -11,6 +11,10 @@
 #include "src/persistence/settings.h"
 #include "src/widget/form/chatform.h"
 
+#include <QMutexLocker>
+
+#include <algorithm>
+
 namespace {
 /**
  * @brief Determines if the given idx needs to be loaded from history
@@ -60,6 +64,66 @@ bool handleActionPrefix(QString& content)
 }
 } // namespace
 
+ChatHistory::PendingMessages::PendingMessages(History* history_)
+    : history(history_)
+{
+}
+
+void ChatHistory::PendingMessages::inserted(DispatchedMessageId dispatchId, RowId historyId)
+{
+    const QMutexLocker<QMutex> locker{&mutex};
+    auto completedMessageIt = completedMessages.find(dispatchId);
+    auto brokenMessageIt = brokenMessages.find(dispatchId);
+
+    const auto isCompleted = completedMessageIt != completedMessages.end();
+    const auto isBroken = brokenMessageIt != brokenMessages.end();
+    assert(!(isCompleted && isBroken));
+
+    if (isCompleted) {
+        history->markAsDelivered(historyId);
+        completedMessages.erase(completedMessageIt);
+    } else if (isBroken) {
+        history->markAsBroken(historyId, brokenMessageIt.value());
+        brokenMessages.erase(brokenMessageIt);
+    } else {
+        dispatchedMessageRowIdMap.insert(dispatchId, historyId);
+    }
+}
+
+void ChatHistory::PendingMessages::complete(DispatchedMessageId id)
+{
+    const QMutexLocker<QMutex> locker{&mutex};
+    auto dispatchedMessageIt = dispatchedMessageRowIdMap.find(id);
+
+    if (dispatchedMessageIt == dispatchedMessageRowIdMap.end()) {
+        completedMessages.insert(id);
+    } else {
+        history->markAsDelivered(*dispatchedMessageIt);
+        dispatchedMessageRowIdMap.erase(dispatchedMessageIt);
+    }
+}
+
+void ChatHistory::PendingMessages::broken(DispatchedMessageId id, BrokenMessageReason reason)
+{
+    const QMutexLocker<QMutex> locker{&mutex};
+    auto dispatchedMessageIt = dispatchedMessageRowIdMap.find(id);
+
+    if (dispatchedMessageIt == dispatchedMessageRowIdMap.end()) {
+        brokenMessages.insert(id, reason);
+    } else {
+        history->markAsBroken(*dispatchedMessageIt, reason);
+        dispatchedMessageRowIdMap.erase(dispatchedMessageIt);
+    }
+}
+
+std::optional<DispatchedMessageId> ChatHistory::PendingMessages::find(RowId historyId) const
+{
+    const QMutexLocker<QMutex> locker{&mutex};
+    const auto it =
+        std::find(dispatchedMessageRowIdMap.begin(), dispatchedMessageRowIdMap.end(), historyId);
+    return it != dispatchedMessageRowIdMap.end() ? std::make_optional(it.key()) : std::nullopt;
+}
+
 ChatHistory::ChatHistory(Chat& chat_, History* history_, const ICoreIdHandler& coreIdHandler_,
                          const Settings& settings_, IMessageDispatcher& messageDispatcher,
                          FriendList& friendList, ConferenceList& conferenceList)
@@ -67,6 +131,7 @@ ChatHistory::ChatHistory(Chat& chat_, History* history_, const ICoreIdHandler& c
     , history(history_)
     , settings(settings_)
     , coreIdHandler(coreIdHandler_)
+    , pendingMessages(std::make_shared<PendingMessages>(history_))
     , sessionChatLog(getInitialChatLogIdx(), coreIdHandler_, friendList, conferenceList)
 {
     connect(&messageDispatcher, &IMessageDispatcher::messageComplete, this,
@@ -281,7 +346,10 @@ void ChatHistory::onMessageSent(DispatchedMessageId id, const Message& message)
 
         auto username = coreIdHandler.getUsername();
 
-        auto onInsertion = [this, id](RowId historyId) { handleDispatchedMessage(id, historyId); };
+        // Runs in the database thread, maybe after we're gone.
+        auto onInsertion = [pending = pendingMessages, id](RowId historyId) {
+            pending->inserted(id, historyId);
+        };
 
         history->addNewMessage(chatId, content, selfPk, message.timestamp, false, username,
                                onInsertion);
@@ -293,7 +361,7 @@ void ChatHistory::onMessageSent(DispatchedMessageId id, const Message& message)
 void ChatHistory::onMessageComplete(DispatchedMessageId id)
 {
     if (canUseHistory()) {
-        completeMessage(id);
+        pendingMessages->complete(id);
     }
 
     sessionChatLog.onMessageComplete(id);
@@ -302,7 +370,7 @@ void ChatHistory::onMessageComplete(DispatchedMessageId id)
 void ChatHistory::onMessageBroken(DispatchedMessageId id, BrokenMessageReason reason)
 {
     if (canUseHistory()) {
-        breakMessage(id, reason);
+        pendingMessages->broken(id, reason);
     }
 
     sessionChatLog.onMessageBroken(id, reason);
@@ -372,14 +440,8 @@ void ChatHistory::loadHistoryIntoSessionChatLog(ChatLogIdx start) const
             // reflect what was sent/received.
             auto processedMessage = Message{isAction, messageContent, message.timestamp, {}};
 
-            auto dispatchedMessageIt =
-                std::find_if(dispatchedMessageRowIdMap.begin(), dispatchedMessageRowIdMap.end(),
-                             [&](RowId dispatchedId) { return dispatchedId == message.id; });
-
-            assert((message.state != MessageState::pending
-                    && dispatchedMessageIt == dispatchedMessageRowIdMap.end())
-                   || (message.state == MessageState::pending
-                       && dispatchedMessageIt != dispatchedMessageRowIdMap.end()));
+            const auto dispatchedId = pendingMessages->find(message.id);
+            assert((message.state == MessageState::pending) == dispatchedId.has_value());
 
             auto chatLogMessage = ChatLogMessage{message.state, processedMessage};
             switch (message.state) {
@@ -390,7 +452,7 @@ void ChatHistory::loadHistoryIntoSessionChatLog(ChatLogIdx start) const
             case MessageState::pending:
                 sessionChatLog.insertIncompleteMessageAtIdx(currentIdx, message.sender,
                                                             message.dispName, chatLogMessage,
-                                                            dispatchedMessageIt.key());
+                                                            *dispatchedId);
                 break;
             case MessageState::broken:
                 sessionChatLog.insertBrokenMessageAtIdx(currentIdx, message.sender,
@@ -433,56 +495,12 @@ void ChatHistory::dispatchUnsentMessages(IMessageDispatcher& messageDispatcher)
         // into history
         auto dispatchId = messageDispatcher.sendMessage(isAction, messageContent).second;
 
-        handleDispatchedMessage(dispatchId, message.id);
+        pendingMessages->inserted(dispatchId, message.id);
 
         // We don't add the messages to the underlying chat log since
         // 1. We don't even know the ChatLogIdx of this message
         // 2. We only want to display the latest N messages on boot by default,
         //    even if there are more than N messages that haven't been sent
-    }
-}
-
-void ChatHistory::handleDispatchedMessage(DispatchedMessageId dispatchId, RowId historyId)
-{
-    auto completedMessageIt = completedMessages.find(dispatchId);
-    auto brokenMessageIt = brokenMessages.find(dispatchId);
-
-    const auto isCompleted = completedMessageIt != completedMessages.end();
-    const auto isBroken = brokenMessageIt != brokenMessages.end();
-    assert(!(isCompleted && isBroken));
-
-    if (isCompleted) {
-        history->markAsDelivered(historyId);
-        completedMessages.erase(completedMessageIt);
-    } else if (isBroken) {
-        history->markAsBroken(historyId, brokenMessageIt.value());
-        brokenMessages.erase(brokenMessageIt);
-    } else {
-        dispatchedMessageRowIdMap.insert(dispatchId, historyId);
-    }
-}
-
-void ChatHistory::completeMessage(DispatchedMessageId id)
-{
-    auto dispatchedMessageIt = dispatchedMessageRowIdMap.find(id);
-
-    if (dispatchedMessageIt == dispatchedMessageRowIdMap.end()) {
-        completedMessages.insert(id);
-    } else {
-        history->markAsDelivered(*dispatchedMessageIt);
-        dispatchedMessageRowIdMap.erase(dispatchedMessageIt);
-    }
-}
-
-void ChatHistory::breakMessage(DispatchedMessageId id, BrokenMessageReason reason)
-{
-    auto dispatchedMessageIt = dispatchedMessageRowIdMap.find(id);
-
-    if (dispatchedMessageIt == dispatchedMessageRowIdMap.end()) {
-        brokenMessages.insert(id, reason);
-    } else {
-        history->markAsBroken(*dispatchedMessageIt, reason);
-        dispatchedMessageRowIdMap.erase(dispatchedMessageIt);
     }
 }
 

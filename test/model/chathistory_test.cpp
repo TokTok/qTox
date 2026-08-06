@@ -15,6 +15,7 @@
 #include "src/widget/tool/imessageboxmanager.h"
 
 #include <QObject>
+#include <QSemaphore>
 #include <QTemporaryFile>
 #include <QtTest/QtTest>
 
@@ -25,15 +26,32 @@ public:
     ~MockMessageDispatcher() override;
     std::pair<DispatchedMessageId, DispatchedMessageId> sendMessage(bool isAction,
                                                                     const QString& content) override;
+
+    QStringList sentMessages;
+    bool completeImmediately = false;
+    bool breakImmediately = false;
+
+private:
+    uint64_t nextId = 0;
 };
 
 MockMessageDispatcher::~MockMessageDispatcher() = default;
 std::pair<DispatchedMessageId, DispatchedMessageId>
 MockMessageDispatcher::sendMessage(bool isAction, const QString& content)
 {
-    Q_UNUSED(isAction);
-    Q_UNUSED(content);
-    return {DispatchedMessageId(0), DispatchedMessageId(0)};
+    const auto id = DispatchedMessageId(nextId++);
+    sentMessages.append(content);
+    Message message{};
+    message.isAction = isAction;
+    message.content = content;
+    message.timestamp = QDateTime::currentDateTime();
+    emit messageSent(id, message);
+    if (breakImmediately) {
+        emit messageBroken(id, BrokenMessageReason::unknown);
+    } else if (completeImmediately) {
+        emit messageComplete(id);
+    }
+    return {id, id};
 }
 
 class MockMessageBoxManager : public IMessageBoxManager
@@ -105,7 +123,7 @@ public:
     }
     ToxPk getSelfPublicKey() const override
     {
-        return {};
+        return ToxPk(QByteArray(ToxPk::size, 's'));
     }
     QString getUsername() const override
     {
@@ -123,6 +141,7 @@ private slots:
     void cleanup();
     void testHistoryLoading();
     void testHistorySearch();
+    void testClosedWhileSending();
 
 private:
     std::unique_ptr<QTemporaryFile> dbFile;
@@ -210,6 +229,42 @@ void TestChatHistory::testHistorySearch()
     QVERIFY(result.found);
     QCOMPARE(chatHistory.at(result.pos.logIdx).getContentAsMessage().message.content,
              QString("needle"));
+}
+
+/**
+ * @brief The database may only insert a message after its chat is gone.
+ */
+void TestChatHistory::testClosedWhileSending()
+{
+    constexpr int count = 50;
+    QSemaphore dbBlocked;
+    QSemaphore releaseDb;
+    {
+        const ChatHistory chatHistory(*f, history.get(), *idHandler, *settings, *messageDispatcher,
+                                      *friendList, *conferenceList);
+        db->execLater(RawDatabase::Query(QStringLiteral("SELECT 1;"), [&](const QVector<QVariant>&) {
+            dbBlocked.release();
+            releaseDb.acquire();
+        }));
+        dbBlocked.acquire();
+        for (int i = 0; i < count; ++i) {
+            messageDispatcher->completeImmediately = (i < count - 1);
+            messageDispatcher->breakImmediately = (i == count - 1);
+            messageDispatcher->sendMessage(false, QStringLiteral("hello"));
+        }
+    }
+    releaseDb.release();
+    db->sync();
+
+    // Every message was marked delivered or broken, so none is sent again.
+    messageDispatcher->completeImmediately = false;
+    messageDispatcher->breakImmediately = false;
+    const ChatHistory reopened(*f, history.get(), *idHandler, *settings, *messageDispatcher,
+                               *friendList, *conferenceList);
+    QCOMPARE(reopened.getNextIdx(), ChatLogIdx(count));
+    QCOMPARE(messageDispatcher->sentMessages.size(), count);
+    QCOMPARE(reopened.at(ChatLogIdx(0)).getContentAsMessage().state, MessageState::complete);
+    QCOMPARE(reopened.at(ChatLogIdx(count - 1)).getContentAsMessage().state, MessageState::broken);
 }
 
 QTEST_MAIN(TestChatHistory)

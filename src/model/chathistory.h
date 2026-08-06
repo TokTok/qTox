@@ -10,7 +10,12 @@
 #include "src/model/imessagedispatcher.h"
 #include "src/model/sessionchatlog.h"
 
+#include <QMap>
+#include <QMutex>
 #include <QSet>
+
+#include <memory>
+#include <optional>
 
 class Chat;
 class ICoreIdHandler;
@@ -48,12 +53,37 @@ private slots:
     void onMessageBroken(DispatchedMessageId id, BrokenMessageReason reason);
 
 private:
+    // What became of the messages we sent. The database thread has it too, since
+    // it can insert a message after the chat is gone.
+    class PendingMessages
+    {
+    public:
+        explicit PendingMessages(History* history_);
+
+        void inserted(DispatchedMessageId dispatchId, RowId historyId);
+        void complete(DispatchedMessageId id);
+        void broken(DispatchedMessageId id, BrokenMessageReason reason);
+        std::optional<DispatchedMessageId> find(RowId historyId) const;
+
+    private:
+        History* history;
+        mutable QMutex mutex;
+
+        // If a message completes before it's inserted into history it will end up
+        // in this set
+        QSet<DispatchedMessageId> completedMessages;
+        // If a message breaks before it's inserted into history it will end up
+        // in this set
+        QMap<DispatchedMessageId, BrokenMessageReason> brokenMessages;
+
+        // If a message is inserted into history before it gets a completion
+        // callback it will end up in this map
+        QMap<DispatchedMessageId, RowId> dispatchedMessageRowIdMap;
+    };
+
     void ensureIdxInSessionChatLog(ChatLogIdx idx) const;
     void loadHistoryIntoSessionChatLog(ChatLogIdx start) const;
     void dispatchUnsentMessages(IMessageDispatcher& messageDispatcher);
-    void handleDispatchedMessage(DispatchedMessageId dispatchId, RowId historyId);
-    void completeMessage(DispatchedMessageId id);
-    void breakMessage(DispatchedMessageId id, BrokenMessageReason reason);
     bool canUseHistory() const;
     ChatLogIdx getInitialChatLogIdx() const;
 
@@ -61,16 +91,6 @@ private:
     History* history;
     const Settings& settings;
     const ICoreIdHandler& coreIdHandler;
+    std::shared_ptr<PendingMessages> pendingMessages;
     mutable SessionChatLog sessionChatLog;
-
-    // If a message completes before it's inserted into history it will end up
-    // in this set
-    QSet<DispatchedMessageId> completedMessages;
-    // If a message breaks before it's inserted into history it will end up
-    // in this set
-    QMap<DispatchedMessageId, BrokenMessageReason> brokenMessages;
-
-    // If a message is inserted into history before it gets a completion
-    // callback it will end up in this map
-    QMap<DispatchedMessageId, RowId> dispatchedMessageRowIdMap;
 };
