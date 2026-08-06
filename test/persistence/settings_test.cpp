@@ -90,6 +90,7 @@ private slots:
     void testLogSettings();
     void testProfileClosedBeforeSave();
     void testRemovedProfileIsNotSaved();
+    void testRemoveSavedGroupForgetsPassword();
 };
 
 void TestSettings::testAutoSaveGlobal()
@@ -239,6 +240,23 @@ void TestSettings::testRemovedProfileIsNotSaved()
     settings.sync();
 
     QVERIFY(!QFile::exists(tempDir.filePath("alice.ini")));
+}
+
+void TestSettings::testRemoveSavedGroupForgetsPassword()
+{
+    const QTemporaryDir tempDir;
+    QVERIFY(tempDir.isValid());
+    MockMessageBoxManager messageBoxManager;
+    Settings settings(messageBoxManager, Paths::Portable::Portable);
+    settings.getPaths().setPortablePath(tempDir.path());
+
+    const QString groupId(64, 'a');
+    settings.addSavedGroup(groupId);
+    settings.setGroupPassword(groupId, "secret");
+    settings.removeSavedGroup(groupId);
+
+    QVERIFY(settings.getSavedGroups().isEmpty());
+    QVERIFY(settings.getGroupPassword(groupId).isEmpty());
 }
 
 QTEST_MAIN(TestSettings)

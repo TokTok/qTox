@@ -11,8 +11,10 @@
 #include "src/conferencelist.h"
 #include "src/core/core.h"
 #include "src/friendlist.h"
+#include "src/grouplist.h"
 #include "src/model/conference.h"
 #include "src/model/friend.h"
+#include "src/model/group.h"
 #include "src/persistence/settings.h"
 #include "src/persistence/smileypack.h"
 #include "src/widget/chatformheader.h"
@@ -32,6 +34,7 @@
 #include <QFileDialog>
 #include <QKeyEvent>
 #include <QMessageBox>
+#include <QPointer>
 #include <QRegularExpression>
 #include <QStringBuilder>
 #include <QtGlobal>
@@ -91,6 +94,13 @@ QString GenericChatForm::resolveToxPk(const ToxPk& pk)
         }
     }
 
+    for (Group* it : groupList.getAllGroups()) {
+        QString res = it->resolveToxPk(pk);
+        if (!res.isEmpty()) {
+            return res;
+        }
+    }
+
     return pk.toString();
 }
 
@@ -120,7 +130,8 @@ GenericChatForm::GenericChatForm(const Core& core_, const Chat* chat, IChatLog& 
                                  IMessageDispatcher& messageDispatcher_, DocumentCache& documentCache,
                                  SmileyPack& smileyPack_, Settings& settings_, Style& style_,
                                  IMessageBoxManager& messageBoxManager, FriendList& friendList_,
-                                 ConferenceList& conferenceList_, QWidget* parent_)
+                                 ConferenceList& conferenceList_, GroupList& groupList_,
+                                 QWidget* parent_)
     : QWidget(parent_, Qt::Window)
     , core{core_}
     , audioInputFlag(false)
@@ -132,6 +143,7 @@ GenericChatForm::GenericChatForm(const Core& core_, const Chat* chat, IChatLog& 
     , style{style_}
     , friendList{friendList_}
     , conferenceList{conferenceList_}
+    , groupList{groupList_}
 {
     curRow = 0;
     headWidget = new ChatFormHeader(settings, style);
@@ -345,6 +357,9 @@ QDateTime GenericChatForm::getLatestTime() const
         case SystemMessageType::selfJoinedConference:
         case SystemMessageType::selfLeftConference:
         case SystemMessageType::userWentOffline:
+        case SystemMessageType::groupPasswordRejected:
+        case SystemMessageType::groupFull:
+        case SystemMessageType::groupKicked:
             return false;
         }
 
@@ -541,11 +556,19 @@ void GenericChatForm::clearChatArea()
 void GenericChatForm::clearChatArea(bool confirm, bool inform)
 {
     if (confirm) {
-        const QMessageBox::StandardButton mboxResult =
-            QMessageBox::question(this, tr("Confirmation"),
-                                  tr("Are you sure that you want to clear all displayed messages?"),
-                                  QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
-        if (mboxResult == QMessageBox::No) {
+        // The chat can go while the dialog is open, and takes the dialog with it.
+        const QPointer<GenericChatForm> self{this};
+        auto* const mbox =
+            new QMessageBox(QMessageBox::Question, tr("Confirmation"),
+                            tr("Are you sure that you want to clear all displayed messages?"),
+                            QMessageBox::Yes | QMessageBox::No, this);
+        mbox->setDefaultButton(QMessageBox::No);
+        const int mboxResult = mbox->exec();
+        if (self.isNull()) {
+            return;
+        }
+        mbox->deleteLater();
+        if (mboxResult != QMessageBox::Yes) {
             return;
         }
     }

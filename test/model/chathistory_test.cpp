@@ -4,10 +4,16 @@
 
 #include "src/model/chathistory.h"
 
+#include "mock/mockgroupmessagesender.h"
+#include "mock/mockgroupquery.h"
 #include "src/conferencelist.h"
+#include "src/core/groupid.h"
 #include "src/core/icoreidhandler.h"
 #include "src/friendlist.h"
+#include "src/grouplist.h"
 #include "src/model/friend.h"
+#include "src/model/group.h"
+#include "src/model/groupmessagedispatcher.h"
 #include "src/persistence/db/rawdatabase.h"
 #include "src/persistence/db/upgrades/dbupgrader.h"
 #include "src/persistence/history.h"
@@ -123,6 +129,9 @@ private slots:
     void cleanup();
     void testHistoryLoading();
     void testHistorySearch();
+    void testUnsentPrivateMessageStaysPrivate();
+    void testGroupNicknameInHistory();
+    void testClosedWhileSending();
 
 private:
     std::unique_ptr<QTemporaryFile> dbFile;
@@ -134,7 +143,11 @@ private:
     std::unique_ptr<MockMessageDispatcher> messageDispatcher;
     std::unique_ptr<FriendList> friendList;
     std::unique_ptr<ConferenceList> conferenceList;
+    std::unique_ptr<GroupList> groupList;
     std::unique_ptr<Friend> f;
+    MockGroupQuery groupQuery;
+    MockGroupMessageSender groupSender;
+    MessageProcessor::SharedParams messageParams{1372};
 };
 
 void TestChatHistory::init()
@@ -153,6 +166,7 @@ void TestChatHistory::init()
     messageDispatcher = std::make_unique<MockMessageDispatcher>();
     friendList = std::make_unique<FriendList>();
     conferenceList = std::make_unique<ConferenceList>();
+    groupList = std::make_unique<GroupList>();
     f = std::make_unique<Friend>(
         0, ToxPk(QString("FE34BC6D87B66E958C57BBF205F9B79B62BE0AB8A4EFC1F1BB9EC4D0D8FB0663")));
 }
@@ -160,6 +174,8 @@ void TestChatHistory::init()
 void TestChatHistory::cleanup()
 {
     f.reset();
+    groupSender = {};
+    groupList.reset();
     conferenceList.reset();
     friendList.reset();
     messageDispatcher.reset();
@@ -184,7 +200,7 @@ void TestChatHistory::testHistoryLoading()
     db->sync();
 
     const ChatHistory chatHistory(*f, history.get(), *idHandler, *settings, *messageDispatcher,
-                                  *friendList, *conferenceList);
+                                  *friendList, *conferenceList, *groupList);
 
     QCOMPARE(chatHistory.getNextIdx(), ChatLogIdx(2));
     QCOMPARE(chatHistory.at(ChatLogIdx(0)).getContentAsMessage().message.content, QString("msg1"));
@@ -202,7 +218,7 @@ void TestChatHistory::testHistorySearch()
     db->sync();
 
     const ChatHistory chatHistory(*f, history.get(), *idHandler, *settings, *messageDispatcher,
-                                  *friendList, *conferenceList);
+                                  *friendList, *conferenceList, *groupList);
 
     const SearchPos startPos{chatHistory.getNextIdx(), 0};
     const SearchResult result = chatHistory.searchBackward(startPos, "needle", ParameterSearch());
@@ -210,6 +226,76 @@ void TestChatHistory::testHistorySearch()
     QVERIFY(result.found);
     QCOMPARE(chatHistory.at(result.pos.logIdx).getContentAsMessage().message.content,
              QString("needle"));
+}
+
+/**
+ * @brief qTox may stop before a sent message is marked as delivered.
+ */
+void TestChatHistory::testUnsentPrivateMessageStaysPrivate()
+{
+    const ToxPk alice(QByteArray(ToxPk::size, 'a'));
+    Group group(0, GroupId(QByteArray(GroupId::size, 'g')), "group", "Self", groupQuery, *idHandler,
+                *friendList);
+    group.onPeerJoin(alice, "Alice", GroupRole::User, Status::Status::Online);
+    history->addNewMessage(group.getPersistentId(), "secret", idHandler->getSelfPublicKey(),
+                           QDateTime::currentDateTime(), false, "Self", {}, alice, "Alice");
+    history->addNewMessage(group.getPersistentId(), "hello", idHandler->getSelfPublicKey(),
+                           QDateTime::currentDateTime(), false, "Self");
+    db->sync();
+
+    GroupMessageDispatcher dispatcher(group, MessageProcessor(messageParams), *idHandler,
+                                      groupSender, *settings);
+    const ChatHistory chatHistory(group, history.get(), *idHandler, *settings, dispatcher,
+                                  *friendList, *conferenceList, *groupList);
+
+    QCOMPARE(groupSender.publicMessages, QStringList{"hello"});
+    QCOMPARE(chatHistory.at(ChatLogIdx(0)).getContentAsMessage().state, MessageState::broken);
+}
+
+void TestChatHistory::testGroupNicknameInHistory()
+{
+    Group group(0, GroupId(QByteArray(GroupId::size, 'g')), "group", "Self", groupQuery, *idHandler,
+                *friendList);
+    QVERIFY(group.setGroupNickname("nick"));
+    GroupMessageDispatcher dispatcher(group, MessageProcessor(messageParams), *idHandler,
+                                      groupSender, *settings);
+    {
+        const ChatHistory chatHistory(group, history.get(), *idHandler, *settings, dispatcher,
+                                      *friendList, *conferenceList, *groupList);
+        dispatcher.sendMessage(false, "hello");
+        QCOMPARE(chatHistory.at(ChatLogIdx(0)).getDisplayName(), QString("nick"));
+        db->sync();
+    }
+
+    const ChatHistory reopened(group, history.get(), *idHandler, *settings, dispatcher, *friendList,
+                               *conferenceList, *groupList);
+    QCOMPARE(reopened.at(ChatLogIdx(0)).getDisplayName(), QString("nick"));
+}
+
+/**
+ * @brief The database may only insert a message after its chat is gone.
+ */
+void TestChatHistory::testClosedWhileSending()
+{
+    Group group(0, GroupId(QByteArray(GroupId::size, 'g')), "group", "Self", groupQuery, *idHandler,
+                *friendList);
+    GroupMessageDispatcher dispatcher(group, MessageProcessor(messageParams), *idHandler,
+                                      groupSender, *settings);
+    constexpr int count = 50;
+    {
+        const ChatHistory chatHistory(group, history.get(), *idHandler, *settings, dispatcher,
+                                      *friendList, *conferenceList, *groupList);
+        for (int i = 0; i < count; ++i) {
+            dispatcher.sendMessage(false, "hello");
+        }
+    }
+    db->sync();
+
+    // They're all marked as delivered, so none is sent again.
+    const ChatHistory reopened(group, history.get(), *idHandler, *settings, dispatcher, *friendList,
+                               *conferenceList, *groupList);
+    QCOMPARE(reopened.getNextIdx(), ChatLogIdx(count));
+    QCOMPARE(groupSender.publicMessages.size(), count);
 }
 
 QTEST_MAIN(TestChatHistory)
