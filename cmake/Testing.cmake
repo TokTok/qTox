@@ -68,6 +68,7 @@ auto_test(persistence settings "" "")
 if("EmojiOne" IN_LIST SMILEY_PACKS)
   auto_test(persistence smileypack "${SMILEY_RESOURCES}" "") # needs emojione
 endif()
+auto_test(platform stallwatchdog "" "")
 auto_test(video videomode "" "")
 auto_test(video videoframe "" "${LIBAVUTIL_LIBRARIES}")
 auto_test(widget filesform "" "")
@@ -75,6 +76,14 @@ auto_test(widget filetransferwidget "" "")
 auto_test(widget/form/settings generalform "" "")
 auto_test(widget/tool identicon "" "")
 # keep-sorted end
+
+# The stallwatchdog test stalls while loading this.
+add_library(test_slowlibrary MODULE test/platform/slowlibrary.cpp)
+add_dependencies(test_stallwatchdog test_slowlibrary)
+target_compile_definitions(
+  test_stallwatchdog PRIVATE SLOW_LIBRARY="$<TARGET_FILE:test_slowlibrary>")
+# If the signal handler deadlocks, the test hangs.
+set_tests_properties(test_stallwatchdog PROPERTIES TIMEOUT 60)
 
 # GUI tests, run only when requested using the offscreen platform.
 # These are heavily dependent on specific Qt versions to be pixel-perfect, so
