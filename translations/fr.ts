@@ -990,11 +990,11 @@ afin que vous puissiez enregistrer le fichier sous Windows.</translation>
     </message>
     <message>
         <source>Resume download?</source>
-        <translation>Reprendre téléchargement&#x202f;?</translation>
+        <translation>Reprendre téléchargement?</translation>
     </message>
     <message>
         <source>A smaller file with this name already exists. What would you like to do?</source>
-        <translation>Un fichier plus petit portant ce nom existe déjà. Que voulez-vous faire&#x202f;?</translation>
+        <translation>Un fichier plus petit portant ce nom existe déjà. Que voulez-vous faire?</translation>
     </message>
     <message>
         <source>Resume</source>
