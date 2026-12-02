@@ -315,10 +315,6 @@ o que pode causar problemas nas videochamadas.</translation>
         <translation>Não foi possível adicionar o contacto</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Formato de ID Tox inválido</translation>
-    </message>
-    <message>
         <source>Friend requests</source>
         <translation>Pedidos de amizade</translation>
     </message>
@@ -331,8 +327,12 @@ o que pode causar problemas nas videochamadas.</translation>
         <translation>Rejeitar</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Introduza o ID Tox do seu contacto</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">ID Tox ou chave pública, 76 ou 64 caracteres hexadecimais</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Introduza o ID Tox ou a chave pública do seu contacto</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -346,6 +346,10 @@ o que pode causar problemas nas videochamadas.</translation>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>Não se pode adicionar a si próprio como contacto!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Contacto já adicionado</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -369,9 +373,22 @@ o que pode causar problemas nas videochamadas.</translation>
         <translation>Não foi possível encontrar neste ficheiro nenhum contacto para importar!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>ID Tox</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">ID Tox ou chave pública</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 ou 64 caracteres hexadecimais</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Só é válido como chave pública</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Formato de ID Tox ou de chave pública inválido</translation>
     </message>
     <message>
         <source>Message</source>
@@ -386,6 +403,10 @@ o que pode causar problemas nas videochamadas.</translation>
     <message>
         <source>Send friend requests</source>
         <translation>Enviar pedidos de amizade</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Adicionar amigo sem pedido</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -408,18 +429,9 @@ o que pode causar problemas nas videochamadas.</translation>
         <translation>Importar contactos</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translation>ID Tox, 76 caracteres hexadecimais</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translation>%1 não é um ID Tox válido</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translation>76 caracteres hexadecimais</translation>
     </message>
     <message>
         <source>Add friend</source>

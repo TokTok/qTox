@@ -319,10 +319,6 @@ which may lead to problems with video calls.</source>
         <translation>اضافه کردن دوستان</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>قالب شناسه Tox نامعتبر است</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translation>ارسال درخواست دوستی</translation>
     </message>
@@ -343,8 +339,12 @@ which may lead to problems with video calls.</source>
         <translation>اضافه کردن دوست موفقیت آمیز نبود</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>شناسه Tox دوست خود را وارد کنید</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">شناسه Tox یا کلید عمومی، 76 یا 64 کاراکتر هگزادسیمال</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">شناسه Tox یا کلید عمومی دوست خود را وارد کنید</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -358,6 +358,10 @@ which may lead to problems with video calls.</source>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>شما نمیتوانید خودتان را به عنوان دوست اضافه کنید!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">این دوست از قبل وجود دارد</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -381,9 +385,22 @@ which may lead to problems with video calls.</source>
         <translation>هیچ مخاطبی برای درون‌ریزی در این فایل پیدا نشد!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>شناسه Tox</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">شناسه Tox یا کلید عمومی</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 یا 64 کاراکتر هگزادسیمال</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">فقط به‌عنوان کلید عمومی معتبر است</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">قالب شناسه Tox یا کلید عمومی نامعتبر است</translation>
     </message>
     <message>
         <source>Message</source>
@@ -398,6 +415,10 @@ which may lead to problems with video calls.</source>
     <message>
         <source>Send friend requests</source>
         <translation>ارسال درخواست دوستی</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">افزودن دوست بدون درخواست</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -419,21 +440,10 @@ which may lead to problems with video calls.</source>
         <translation>درون‌ریزی مخاطبان</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">شناسه Tox، 76 کاراکتر هگزادسیمال</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 شناسه Tox معتبری نیست</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 کاراکتر هگزادسیمال</translation>
     </message>
     <message>
         <source>Add friend</source>

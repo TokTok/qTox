@@ -326,12 +326,12 @@ which may lead to problems with video calls.</source>
         <translation>无法添加好友</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>无效的 Tox ID 格式</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID 或公钥，76 或 64 个十六进制字符</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>输入好友的 Tox ID</translation>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">输入好友的 Tox ID 或公钥</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -345,6 +345,10 @@ which may lead to problems with video calls.</source>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>您不能添加自己为好友！</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">已添加好友</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -368,9 +372,22 @@ which may lead to problems with video calls.</source>
         <translation>该文件中找不到可导入的联系人信息！</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID 或公钥</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 或 64 个十六进制字符</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">仅为有效的公钥</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">无效的 Tox ID 或公钥格式</translation>
     </message>
     <message>
         <source>Message</source>
@@ -385,6 +402,10 @@ which may lead to problems with video calls.</source>
     <message>
         <source>Send friend requests</source>
         <translation>发送好友申请</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">不发送申请直接添加好友</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -406,18 +427,9 @@ which may lead to problems with video calls.</source>
         <translation>导入联系人</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translation>Tox ID，76 个十六进制字符</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translation>%1 不是有效的 Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translation>76 个十六进制字符</translation>
     </message>
     <message>
         <source>Add friend</source>

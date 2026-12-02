@@ -307,16 +307,42 @@ vaizdo skambučiais.</translation>
         <translation>Pridėti kontaktą</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Tox ID neatitinka formato</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translation>Siųsti užklausą</translation>
     </message>
     <message>
         <source>Couldn&apos;t add friend</source>
         <translation>Nepavyko pridėti kontakto</translation>
+    </message>
+    <message>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID arba viešasis raktas, 76 arba 64 šešioliktainiai simboliai</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Įrašykite kontakto Tox ID arba viešąjį raktą</translation>
+    </message>
+    <message>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID arba viešasis raktas</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 arba 64 šešioliktainiai simboliai</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Tinka tik kaip viešasis raktas</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Tox ID arba viešasis raktas neatitinka formato</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Pridėti kontaktą be užklausos</translation>
     </message>
     <message>
         <source>Friend requests</source>
@@ -331,10 +357,6 @@ vaizdo skambučiais.</translation>
         <translation>Atmesti</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Įrašykite kontakto Tox ID</translation>
-    </message>
-    <message>
         <source>Friend request message</source>
         <translation>Kontakto užklausos žinutė</translation>
     </message>
@@ -346,6 +368,10 @@ vaizdo skambučiais.</translation>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>Negalite pridėti savęs kaip kontakto!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Toks kontaktas jau yra pridėtas</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -367,11 +393,6 @@ vaizdo skambučiais.</translation>
     <message>
         <source>We couldn&apos;t find any contacts to import in this file!</source>
         <translation>Šiame faile nepavyko rasti importuotinų kontaktų!</translation>
-    </message>
-    <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox ID</translation>
     </message>
     <message>
         <source>Message</source>
@@ -409,18 +430,9 @@ vaizdo skambučiais.</translation>
         <translation>Importuoti kontaktus</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translation>Tox ID, 76 šešioliktainiai simboliai</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translation>%1 nėra tinkamas Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translation>76 šešioliktainiai simboliai</translation>
     </message>
     <message>
         <source>Add friend</source>

@@ -375,11 +375,6 @@ jambo linaloweza kusababisha matatizo kwenye simu za video.</translation>
         <translation type="unfinished">Ongeza marafiki</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Muundo wa Tox ID si sahihi</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Tuma ombi la urafiki</translation>
@@ -405,9 +400,12 @@ jambo linaloweza kusababisha matatizo kwenye simu za video.</translation>
         <translation type="unfinished">Haikuweza kuongeza rafiki</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Andika Tox ID ya rafiki yako</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID au ufunguo wa umma, herufi 76 au 64 za heksadesimali</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Andika Tox ID au ufunguo wa umma wa rafiki yako</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -424,6 +422,10 @@ jambo linaloweza kusababisha matatizo kwenye simu za video.</translation>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Huwezi kujiongeza kama rafiki!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Rafiki tayari ameongezwa</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -452,10 +454,22 @@ jambo linaloweza kusababisha matatizo kwenye simu za video.</translation>
         <translation type="unfinished">Hatukuweza kupata waasiliani wowote wa kuleta katika faili hii!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID au ufunguo wa umma</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">herufi 76 au 64 za heksadesimali</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Ni halali kama ufunguo wa umma tu</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Muundo wa Tox ID au ufunguo wa umma si sahihi</translation>
     </message>
     <message>
         <source>Message</source>
@@ -473,6 +487,10 @@ jambo linaloweza kusababisha matatizo kwenye simu za video.</translation>
         <source>Send friend requests</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Tuma maombi ya urafiki</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Ongeza rafiki bila ombi</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -498,21 +516,10 @@ jambo linaloweza kusababisha matatizo kwenye simu za video.</translation>
         <translation type="unfinished">Ingiza waasiliani</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, herufi 76 za heksadesimali</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 si Tox ID sahihi</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">herufi 76 za heksadesimali</translation>
     </message>
     <message>
         <source>Add friend</source>

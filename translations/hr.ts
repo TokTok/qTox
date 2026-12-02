@@ -327,10 +327,6 @@ Ponekad tvoja internetska veza nije dovoljno dobra da bi podržala visoku kvalit
         <translation>Nije bilo moguće dodati prijatelja</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Neispravan oblik Tox ID-a</translation>
-    </message>
-    <message>
         <source>Friend requests</source>
         <translation>Zahtjevi za prijateljstvo</translation>
     </message>
@@ -343,8 +339,12 @@ Ponekad tvoja internetska veza nije dovoljno dobra da bi podržala visoku kvalit
         <translation>Odbaci</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Upiši Tox ID prijatelja</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID ili javni ključ, 76 ili 64 heksadecimalna znaka</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Upiši Tox ID ili javni ključ prijatelja</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -358,6 +358,10 @@ Ponekad tvoja internetska veza nije dovoljno dobra da bi podržala visoku kvalit
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>Ne možeš sebe dodati kao prijatelja!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Prijatelj je već dodan</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -381,9 +385,22 @@ Ponekad tvoja internetska veza nije dovoljno dobra da bi podržala visoku kvalit
         <translation>U ovoj datoteci nema kontakata koji bi se mogli uvesti!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID ili javni ključ</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 ili 64 heksadecimalna znaka</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Ispravno samo kao javni ključ</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Neispravan oblik Tox ID-a ili javnog ključa</translation>
     </message>
     <message>
         <source>Message</source>
@@ -398,6 +415,10 @@ Ponekad tvoja internetska veza nije dovoljno dobra da bi podržala visoku kvalit
     <message>
         <source>Send friend requests</source>
         <translation>Pošalji zahtjeve za prijateljstvo</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Dodaj prijatelja bez zahtjeva</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -421,21 +442,10 @@ Ponekad tvoja internetska veza nije dovoljno dobra da bi podržala visoku kvalit
         <translation>Uvezi kontakte</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, 76 heksadecimalnih znakova</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 nije valjan Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 heksadecimalnih znakova</translation>
     </message>
     <message>
         <source>Add friend</source>
