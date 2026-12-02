@@ -334,16 +334,42 @@ hvilket kan føre til problemer med videoopkald.</translation>
         <translation>Tilføj venner</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Ugyldigt Tox ID-format</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translation>Send venneanmodning</translation>
     </message>
     <message>
         <source>Couldn&apos;t add friend</source>
         <translation>Kunne ikke tilføje ven</translation>
+    </message>
+    <message>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID eller offentlig nøgle, 76 eller 64 hexadecimale tegn</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Indtast din vens Tox ID eller offentlige nøgle</translation>
+    </message>
+    <message>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID eller offentlig nøgle</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 eller 64 hexadecimale tegn</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Kun gyldig som offentlig nøgle</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Ugyldigt format for Tox ID eller offentlig nøgle</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Tilføj ven uden anmodning</translation>
     </message>
     <message>
         <source>Friend requests</source>
@@ -356,11 +382,6 @@ hvilket kan føre til problemer med videoopkald.</translation>
     <message>
         <source>Reject</source>
         <translation>Afvis</translation>
-    </message>
-    <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Indtast din vens Tox ID</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -376,6 +397,10 @@ hvilket kan føre til problemer med videoopkald.</translation>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation type="unfinished">Du kan ikke tilføje dig selv som en ven!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Ven er allerede tilføjet</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -399,11 +424,6 @@ hvilket kan føre til problemer med videoopkald.</translation>
         <source>We couldn&apos;t find any contacts to import in this file!</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Vi kunne ikke finde nogen kontakter at importere i denne fil!</translation>
-    </message>
-    <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation type="unfinished">Tox ID</translation>
     </message>
     <message>
         <source>Message</source>
@@ -442,21 +462,10 @@ hvilket kan føre til problemer med videoopkald.</translation>
         <translation>Importer kontakter</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, 76 hexadecimale tegn</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 er ikke et gyldigt Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 hexadecimale tegn</translation>
     </message>
     <message>
         <source>Add friend</source>

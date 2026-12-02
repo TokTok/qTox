@@ -307,16 +307,30 @@ může během videohovoru docházet k problémům.</translation>
         <translation>Kontakt se nepodařilo přidat</translation>
     </message>
     <message>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID nebo veřejný klíč</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 nebo 64 hexadecimálních znaků</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Platný jen jako veřejný klíč</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Neplatný formát Tox ID nebo veřejného klíče</translation>
+    </message>
+    <message>
         <source>Add Friends</source>
         <translation>Přidat kontakty</translation>
     </message>
     <message>
         <source>Send friend request</source>
         <translation>Odeslat žádost o přidání</translation>
-    </message>
-    <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Neplatný formát Tox ID</translation>
     </message>
     <message>
         <source>Friend requests</source>
@@ -331,8 +345,12 @@ může během videohovoru docházet k problémům.</translation>
         <translation>Odmítnout</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Zadejte Tox ID protistrany</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID nebo veřejný klíč, 76 nebo 64 hexadecimálních znaků</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Zadejte Tox ID nebo veřejný klíč protistrany</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -346,6 +364,10 @@ může během videohovoru docházet k problémům.</translation>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>Nelze přidat sám sebe mezi kontakty!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Kontakt je již v seznamu</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -369,11 +391,6 @@ může během videohovoru docházet k problémům.</translation>
         <translation>V souboru nebyly nalezeny žádné kontakty pro import!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox ID</translation>
-    </message>
-    <message>
         <source>Message</source>
         <extracomment>The message you send in friend requests</extracomment>
         <translation>Zpráva</translation>
@@ -386,6 +403,10 @@ může během videohovoru docházet k problémům.</translation>
     <message>
         <source>Send friend requests</source>
         <translation>Odeslat žádosti o přidání</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Přidat kontakt bez žádosti</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -409,18 +430,9 @@ může během videohovoru docházet k problémům.</translation>
         <translation>Importovat kontakty</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translation>Tox ID, 76 hexadecimálních znaků</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translation>%1 není platné Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translation>76 hexadecimálních znaků</translation>
     </message>
     <message>
         <source>Add friend</source>

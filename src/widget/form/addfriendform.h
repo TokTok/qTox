@@ -75,7 +75,6 @@ private:
     void removeFriendRequestWidget(QWidget* friendWidget);
     static void retranslateAcceptButton(QPushButton* acceptButton);
     static void retranslateRejectButton(QPushButton* rejectButton);
-    void deleteFriendRequest(const ToxId& toxId_);
     bool removeFriendRequest(const ToxPk& friendPk);
     void setIdFromClipboard();
     QString getMessage() const;

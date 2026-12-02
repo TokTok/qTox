@@ -744,7 +744,7 @@ void Widget::onCoreChanged(Core& core_)
 
     connect(this, &Widget::statusSet, core, &Core::setStatus);
     connect(this, &Widget::friendRequested, core, &Core::requestFriendship);
-    connect(this, &Widget::friendAddedWithoutRequest, core, &Core::addFriendWithoutRequest);
+    connect(this, &Widget::friendAddedWithoutRequest, core, &Core::acceptFriendRequest);
     connect(this, &Widget::friendRequestAccepted, core, &Core::acceptFriendRequest);
     connect(this, &Widget::changeConferenceTitle, core, &Core::changeConferenceTitle);
 }

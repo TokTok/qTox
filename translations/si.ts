@@ -373,11 +373,6 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">මිතුරන් එකතු කරන්න</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">වලංගු නොවන Tox ID ආකෘතිය</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">මිතුරු ඉල්ලීමක් යවන්න</translation>
@@ -403,9 +398,12 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">මිතුරෙකු එක් කිරීමට නොහැකි විය</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">ඔබේ මිතුරාගේ Tox ID ඇතුළත් කරන්න</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID හෝ පොදු යතුර, ෂඩාස්‍රාකාර අක්ෂර 76 හෝ 64</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">ඔබේ මිතුරාගේ Tox ID හෝ පොදු යතුර ඇතුළත් කරන්න</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -422,6 +420,10 @@ which may lead to problems with video calls.</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">ඔබට ඔබව මිතුරෙකු ලෙස එක් කළ නොහැක!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">මිතුරා දැනටමත් එකතු කර ඇත</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -450,10 +452,22 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">අපට මෙම ගොනුවේ ආයාත කිරීමට සම්බන්ධතා කිසිවක් සොයාගත නොහැකි විය!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID හෝ පොදු යතුර</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">ෂඩාස්‍රාකාර අක්ෂර 76 හෝ 64</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">පොදු යතුරක් ලෙස පමණක් වලංගුයි</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">වලංගු නොවන Tox ID හෝ පොදු යතුරු ආකෘතිය</translation>
     </message>
     <message>
         <source>Message</source>
@@ -471,6 +485,10 @@ which may lead to problems with video calls.</source>
         <source>Send friend requests</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">මිතුරු ඉල්ලීම් යවන්න</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">ඉල්ලීමකින් තොරව මිතුරා එක් කරන්න</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -496,21 +514,10 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">සම්බන්ධතා ආයාත කරන්න</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, ෂඩාස්‍රාකාර අක්ෂර 76</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 වලංගු Tox ID එකක් නොවේ</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">ෂඩාස්‍රාකාර අක්ෂර 76 ක්</translation>
     </message>
     <message>
         <source>Add friend</source>

@@ -330,11 +330,6 @@ which may lead to problems with video calls.</source>
         <translation>新增好友</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID 格式無效</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translation>傳送好友邀請</translation>
     </message>
@@ -355,9 +350,12 @@ which may lead to problems with video calls.</source>
         <translation>無法新增好友</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">輸入您好友的 Tox ID</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID 或公鑰，76 或 64 個十六進位字元</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">輸入您好友的 Tox ID 或公鑰</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -373,6 +371,10 @@ which may lead to problems with video calls.</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">您無法將自己新增為好友！</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">已新增此好友</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -401,9 +403,22 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">我們在此檔案中找不到任何要匯入的聯絡人！</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation type="unfinished">Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID 或公鑰</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 或 64 個十六進位字元</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">僅為有效的公鑰</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Tox ID 或公鑰格式無效</translation>
     </message>
     <message>
         <source>Message</source>
@@ -420,6 +435,10 @@ which may lead to problems with video calls.</source>
         <source>Send friend requests</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">傳送好友邀請</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">不傳送邀請直接新增好友</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -444,21 +463,10 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">匯入聯絡人</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID，76 個十六進位字元</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 不是有效的 Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 個十六進位字元</translation>
     </message>
     <message>
         <source>Add friend</source>
