@@ -319,10 +319,6 @@ which may lead to problems with video calls.</source>
         <translation>Дадаць сяброў</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Некарэктны фармат Tox ID</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translation>Адправіць запыт сяброўства</translation>
     </message>
@@ -343,8 +339,12 @@ which may lead to problems with video calls.</source>
         <translation>Не атрымалася дадаць сябра</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Надрукуйце Tox ID вашага сябра</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID або адкрыты ключ, 76 або 64 шаснаццатковыя знакі</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Надрукуйце Tox ID або адкрыты ключ вашага сябра</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -358,6 +358,10 @@ which may lead to problems with video calls.</source>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>Вы не можаце дадаць сябе як сябра!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Сябра ўжо даданы</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -381,9 +385,22 @@ which may lead to problems with video calls.</source>
         <translation>Мы не знайшлі ніякіх кантактаў для імпарта з гэтага файла!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID або адкрыты ключ</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 або 64 шаснаццатковыя знакі</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Карэктны толькі як адкрыты ключ</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Некарэктны фармат Tox ID або адкрытага ключа</translation>
     </message>
     <message>
         <source>Message</source>
@@ -398,6 +415,10 @@ which may lead to problems with video calls.</source>
     <message>
         <source>Send friend requests</source>
         <translation>Адправіць запыты сяброўства</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Дадаць сябра без запыту</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -421,21 +442,10 @@ which may lead to problems with video calls.</source>
         <translation>Імпартаваць кантакты</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, 76 шаснаццатковых знакаў</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 — несапраўдны Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 шаснаццатковых знакаў</translation>
     </message>
     <message>
         <source>Add friend</source>

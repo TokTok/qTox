@@ -338,10 +338,6 @@ kar lahko povzroči težave z video klici.</translation>
         <translation>Stika ni bilo mogoče dodati</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Format Tox ID ni veljaven</translation>
-    </message>
-    <message>
         <source>Friend requests</source>
         <translation>Prošnje za prijateljstvo</translation>
     </message>
@@ -354,8 +350,12 @@ kar lahko povzroči težave z video klici.</translation>
         <translation type="unfinished">Zavrni</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Vnesite Tox ID vašega prijatelja</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID ali javni ključ, 76 ali 64 šestnajstiških znakov</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Vnesite Tox ID ali javni ključ vašega prijatelja</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -369,6 +369,10 @@ kar lahko povzroči težave z video klici.</translation>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation type="unfinished">Samega sebe ne morete dodati med stike!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Stik je že dodan</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -392,9 +396,22 @@ kar lahko povzroči težave z video klici.</translation>
         <translation>V tej datoteki ni stikov za uvoz!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation type="unfinished">Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID ali javni ključ</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 ali 64 šestnajstiških znakov</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Veljavno samo kot javni ključ</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Format Tox ID ali javnega ključa ni veljaven</translation>
     </message>
     <message>
         <source>Message</source>
@@ -409,6 +426,10 @@ kar lahko povzroči težave z video klici.</translation>
     <message>
         <source>Send friend requests</source>
         <translation>Pošlji prošnje za prijateljstvo</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Dodaj stik brez prošnje</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -433,21 +454,10 @@ kar lahko povzroči težave z video klici.</translation>
         <translation>Uvozi stike</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, 76 šestnajstiških znakov</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 ni veljaven Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 šestnajstiških znakov</translation>
     </message>
     <message>
         <source>Add friend</source>

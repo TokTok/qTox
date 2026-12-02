@@ -368,11 +368,6 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">ಸ್ನೇಹಿತರನ್ನು ಸೇರಿಸಿ</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">ಅಮಾನ್ಯ Tox ID ಫಾರ್ಮ್ಯಾಟ್</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">ಸ್ನೇಹಿತರ ವಿನಂತಿಯನ್ನು ಕಳುಹಿಸಿ</translation>
@@ -398,9 +393,12 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">ಸ್ನೇಹಿತನನ್ನು ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">ನಿಮ್ಮ ಸ್ನೇಹಿತನ Tox IDಯನ್ನು ಟೈಪ್ ಮಾಡಿ</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID ಅಥವಾ ಸಾರ್ವಜನಿಕ ಕೀ, 76 ಅಥವಾ 64 ಹೆಕ್ಸಾಡೆಸಿಮಲ್ ಅಕ್ಷರಗಳು</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">ನಿಮ್ಮ ಸ್ನೇಹಿತನ Tox ID ಅಥವಾ ಸಾರ್ವಜನಿಕ ಕೀಯನ್ನು ಟೈಪ್ ಮಾಡಿ</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -417,6 +415,10 @@ which may lead to problems with video calls.</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">ನಿಮ್ಮನ್ನು ಸ್ನೇಹಿತರಂತೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">ಸ್ನೇಹಿತನನ್ನು ಈಗಾಗಲೇ ಸೇರಿಸಲಾಗಿದೆ</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -445,10 +447,22 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">ಈ ಫೈಲ್‌ನಲ್ಲಿ ಆಮದು ಮಾಡಲು ನಮಗೆ ಯಾವುದೇ ಸಂಪರ್ಕಗಳನ್ನು ಹುಡುಕಲಾಗಲಿಲ್ಲ!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID ಅಥವಾ ಸಾರ್ವಜನಿಕ ಕೀ</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 ಅಥವಾ 64 ಹೆಕ್ಸಾಡೆಸಿಮಲ್ ಅಕ್ಷರಗಳು</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">ಸಾರ್ವಜನಿಕ ಕೀ ಆಗಿ ಮಾತ್ರ ಮಾನ್ಯ</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">ಅಮಾನ್ಯ Tox ID ಅಥವಾ ಸಾರ್ವಜನಿಕ ಕೀ ಫಾರ್ಮ್ಯಾಟ್</translation>
     </message>
     <message>
         <source>Message</source>
@@ -466,6 +480,10 @@ which may lead to problems with video calls.</source>
         <source>Send friend requests</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">ಸ್ನೇಹಿತರ ವಿನಂತಿಗಳನ್ನು ಕಳುಹಿಸಿ</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">ವಿನಂತಿ ಇಲ್ಲದೆ ಸ್ನೇಹಿತನನ್ನು ಸೇರಿಸಿ</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -491,21 +509,10 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">ಸಂಪರ್ಕಗಳನ್ನು ಆಮದು ಮಾಡಿ</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, 76 ಹೆಕ್ಸಾಡೆಸಿಮಲ್ ಅಕ್ಷರಗಳು</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 ಮಾನ್ಯವಾದ Tox ID ಅಲ್ಲ</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 ಹೆಕ್ಸಾಡೆಸಿಮಲ್ ಅಕ್ಷರಗಳು</translation>
     </message>
     <message>
         <source>Add friend</source>

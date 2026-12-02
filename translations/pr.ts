@@ -306,10 +306,6 @@ Take heed, fer higher qualities demand clearer skies and use more bandwidth. If 
         <translation>Add Hearties</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>It ain&apos;t right</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translation>Fire off</translation>
     </message>
@@ -330,8 +326,12 @@ Take heed, fer higher qualities demand clearer skies and use more bandwidth. If 
         <translation>Failed ta add th&apos; hearty</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Scrawl in yer mate&apos;s Tox ID</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID or Key o&apos; th&apos; Seven Seas, 76 or 64 hex-a-dessamull characters</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Scrawl in yer mate&apos;s Tox ID or Key o&apos; th&apos; Seven Seas</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -345,6 +345,10 @@ Take heed, fer higher qualities demand clearer skies and use more bandwidth. If 
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation type="unfinished">Don&apos;t gab at yerself, lad, &apos;s unsightly</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Yer already hearties</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -368,9 +372,22 @@ Take heed, fer higher qualities demand clearer skies and use more bandwidth. If 
         <translation type="unfinished">We couldn&apos;t find any contacts ta import in this file!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation type="unfinished">Seafarer&apos;s Mark</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Seafarer&apos;s Mark or Key o&apos; th&apos; Seven Seas</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 or 64 hex-a-dessamull characters</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Only a Key o&apos; th&apos; Seven Seas</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">It ain&apos;t a Mark nor a Key</translation>
     </message>
     <message>
         <source>Message</source>
@@ -385,6 +402,10 @@ Take heed, fer higher qualities demand clearer skies and use more bandwidth. If 
     <message>
         <source>Send friend requests</source>
         <translation type="unfinished">Send matey requests</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Befriend a scallywag without askin&apos;</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -407,18 +428,9 @@ Take heed, fer higher qualities demand clearer skies and use more bandwidth. If 
         <translation type="unfinished">Import mateys</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translation>Tox ID, either 76 hex-a-dessamull characters or Jack@ship.sea</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translation type="unfinished">%1 ain&apos;t a proper Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translation type="unfinished">76 hex-a-dessamull characters</translation>
     </message>
     <message>
         <source>Add friend</source>

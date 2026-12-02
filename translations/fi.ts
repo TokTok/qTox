@@ -311,10 +311,6 @@ mikä voi johtaa ongelmiin videopuheluissa.</translation>
         <translation>Kaverin lisääminen epäonnistui</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Virheellinen Tox ID -muoto</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translation>Lähetä kaveripyyntö</translation>
     </message>
@@ -331,8 +327,12 @@ mikä voi johtaa ongelmiin videopuheluissa.</translation>
         <translation>Hylkää</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Kirjoita kaverisi Tox ID</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID tai julkinen avain, 76 tai 64 heksadesimaalimerkkiä</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Kirjoita kaverisi Tox ID tai julkinen avain</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -346,6 +346,10 @@ mikä voi johtaa ongelmiin videopuheluissa.</translation>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>Et voi lisätä itseäsi kaveriksi!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Kontakti on jo lisätty</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -369,9 +373,22 @@ mikä voi johtaa ongelmiin videopuheluissa.</translation>
         <translation>Tiedostosta ei löytynyt yhtäkään tuotavaa yhteystietoa!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID tai julkinen avain</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 tai 64 heksadesimaalimerkkiä</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Kelpaa vain julkiseksi avaimeksi</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Virheellinen Tox ID tai julkinen avain</translation>
     </message>
     <message>
         <source>Message</source>
@@ -386,6 +403,10 @@ mikä voi johtaa ongelmiin videopuheluissa.</translation>
     <message>
         <source>Send friend requests</source>
         <translation>Lähetä kaveripyynnöt</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Lisää kaveri ilman pyyntöä</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -408,18 +429,9 @@ mikä voi johtaa ongelmiin videopuheluissa.</translation>
         <translation>Tuo kontaktit</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translation>Tox ID, 76 heksadesimaalimerkkiä</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translation>%1 ei ole kelvollinen Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translation>76 heksadesimaalimerkkiä</translation>
     </message>
     <message>
         <source>Add friend</source>
