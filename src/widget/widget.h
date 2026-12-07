@@ -358,7 +358,7 @@ private:
     std::unique_ptr<NotificationGenerator> notificationGenerator;
     std::unique_ptr<DesktopNotify> notifier;
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     QAction* fileMenu;
     QAction* editMenu;
     QAction* contactMenu;

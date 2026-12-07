@@ -19,7 +19,7 @@
 
 #include <cassert>
 #include <memory>
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 #include <QMenuBar>
 #include <QSignalMapper>
 #endif
@@ -390,7 +390,7 @@ void Widget::init()
     new QShortcut(Qt::CTRL | Qt::Key_PageDown, this, this, &Widget::nextChat);
     new QShortcut(Qt::Key_F11, this, this, &Widget::toggleFullScreen);
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     QMenuBar* globalMenu = nexus.globalMenuBar;
     QAction* windowMenu = nexus.windowMenu->menuAction();
     QAction* viewMenu = nexus.viewMenu->menuAction();
@@ -518,7 +518,7 @@ void Widget::init()
         show();
     }
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     nexus.updateWindows();
 #endif
 }
@@ -540,7 +540,7 @@ bool Widget::eventFilter(QObject* obj, QEvent* event)
             wasMaximized = ce->oldState().testFlag(Qt::WindowMaximized);
         }
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
         emit windowStateChanged(windowState());
 #endif
         break;
@@ -1814,7 +1814,7 @@ void Widget::registerContentDialog(ContentDialog& contentDialog) const
     connect(&contentDialog, &ContentDialog::addConferenceDialog, this, &Widget::addConferenceDialog);
     connect(&contentDialog, &ContentDialog::connectFriendWidget, this, &Widget::connectFriendWidget);
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     connect(&contentDialog, &ContentDialog::destroyed, &nexus, &Nexus::updateWindowsClosed);
     connect(&contentDialog, &ContentDialog::windowStateChanged, &nexus, &Nexus::onWindowStateChanged);
     QWindow* window = contentDialog.windowHandle();
@@ -1897,7 +1897,7 @@ ContentLayout* Widget::createContentDialog(DialogType type) const
     dialog->setAttribute(Qt::WA_DeleteOnClose);
     dialog->show();
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     connect(dialog, &Dialog::destroyed, &nexus, &Nexus::updateWindowsClosed);
     connect(dialog, &ActivateDialog::windowStateChanged, &nexus, &Nexus::updateWindowsStates);
     connect(dialog->windowHandle(), &QWindow::windowTitleChanged, &nexus, &Nexus::updateWindows);
@@ -2139,7 +2139,7 @@ bool Widget::event(QEvent* e)
 
         focusChatInput();
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
         emit windowStateChanged(windowState());
 
     case QEvent::WindowStateChange:
@@ -2210,7 +2210,7 @@ void Widget::onTryCreateTrayIcon()
                 show();
             }
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
             nexus.dockMenu->setAsDockMenu();
 #endif
         } else if (!isVisible()) {
@@ -2587,7 +2587,7 @@ void Widget::retranslateUi()
     conferenceInvitesUpdate();
 
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     nexus.retranslateUi();
 
     filterMenu->menuAction()->setText(tr("Filter..."));

@@ -61,7 +61,7 @@ ContentLayout::~ContentLayout()
 
 void ContentLayout::reloadTheme()
 {
-#ifndef Q_OS_MAC
+#ifndef Q_OS_MACOS
     mainHead->setStyleSheet(style.getStylesheet("settings/mainHead.qss", settings));
     mainContent->setStyleSheet(style.getStylesheet("window/general.qss", settings));
 #endif

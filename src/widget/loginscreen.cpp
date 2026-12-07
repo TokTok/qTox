@@ -124,7 +124,7 @@ void LoginScreen::onAutoLoginChanged(bool state)
 bool LoginScreen::event(QEvent* event)
 {
     switch (event->type()) {
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     case QEvent::WindowActivate:
     case QEvent::WindowStateChange:
         emit windowStateChanged(windowState());

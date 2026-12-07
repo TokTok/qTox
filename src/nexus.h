@@ -23,7 +23,7 @@ class Style;
 class IMessageBoxManager;
 class IPC;
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 class QMenuBar;
 class QMenu;
 class QAction;
@@ -48,7 +48,7 @@ public:
 
     void screenshot();
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 public:
     QMenuBar* globalMenuBar;
     QMenu* viewMenu;

@@ -6,6 +6,7 @@ brew "cmake"
 brew "create-dmg"
 brew "git"
 brew "libtool"
+brew "nasm"
 brew "ninja"
 brew "yasm"
 # accelerate builds with ccache

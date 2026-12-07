@@ -70,5 +70,5 @@ bool Platform::getAutorun(const Settings& settings)
 {
     return QFile(getAutostartFilePath(settings, getAutostartDirPath())).exists();
 }
-#endif // !defined(Q_OS_WIN) && !defined(Q_OS_MAC)
+#endif // !defined(Q_OS_WIN) && !defined(Q_OS_MACOS)
 #endif // QTOX_PLATFORM_EXT

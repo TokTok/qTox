@@ -31,7 +31,7 @@
 #include <cassert>
 #include <vpx/vpx_image.h>
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 #include <QActionGroup>
 #include <QMenuBar>
 #include <QSignalMapper>
@@ -70,7 +70,7 @@ Nexus::~Nexus()
         profile = nullptr;
     }
     emit saveGlobal();
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     delete globalMenuBar;
 #endif
 }
@@ -112,7 +112,7 @@ void Nexus::start()
 
     qApp->setQuitOnLastWindowClosed(false);
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
     // TODO: still needed?
     globalMenuBar = new QMenuBar();
     dockMenu = new QMenu(globalMenuBar);
@@ -314,7 +314,7 @@ bool Nexus::handleToxSave(const QString& path)
     return widget->handleToxSave(path);
 }
 
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 void Nexus::retranslateUi() const
 {
     viewMenu->menuAction()->setText(tr("View", "macOS Menu bar"));
