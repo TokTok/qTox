@@ -309,10 +309,6 @@ kas var radīt videozvanu problēmas.</translation>
         <translation>Pievienot draugus</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Nederīgs Tox ID formāts</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translation>Nosūtīt draudzības pieprasījumu</translation>
     </message>
@@ -333,8 +329,12 @@ kas var radīt videozvanu problēmas.</translation>
         <translation>Nevar pievienot draugu</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Ierakstiet sava drauga Tox ID</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID vai publiskā atslēga, 76 vai 64 heksadecimālas rakstzīmes</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Ierakstiet sava drauga Tox ID vai publisko atslēgu</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -348,6 +348,10 @@ kas var radīt videozvanu problēmas.</translation>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>Jūs nevarat pievienot sevi kā draugu!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Draugs ir jau pievienots</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -371,9 +375,22 @@ kas var radīt videozvanu problēmas.</translation>
         <translation>Neizdevās atrast nevienu kontaktu ko importēt Jūsu izvēlētajā failā!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID vai publiskā atslēga</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 vai 64 heksadecimālas rakstzīmes</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Derīgs tikai kā publiskā atslēga</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Nederīgs Tox ID vai publiskās atslēgas formāts</translation>
     </message>
     <message>
         <source>Message</source>
@@ -388,6 +405,10 @@ kas var radīt videozvanu problēmas.</translation>
     <message>
         <source>Send friend requests</source>
         <translation>Nosūtīt draudzības pieprasījumus</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Pievienot draugu bez pieprasījuma</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -411,18 +432,9 @@ kas var radīt videozvanu problēmas.</translation>
         <translation>Importēt kontaktpersonas</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translation>Tox ID, 76 heksadecimālas rakstzīmes</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translation>%1 nav derīgs Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translation>76 heksadecimālas rakstzīmes</translation>
     </message>
     <message>
         <source>Add friend</source>

@@ -370,11 +370,6 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">বন্ধুদের যোগ করুন</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">অবৈধ Tox ID বিন্যাস</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">বন্ধুর অনুরোধ পাঠান</translation>
@@ -400,9 +395,12 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">বন্ধু যোগ করা যায়নি</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">আপনার বন্ধুর Tox ID টাইপ করুন</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID বা সর্বজনীন কী, 76 বা 64 হেক্সাডেসিমেল অক্ষর</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">আপনার বন্ধুর Tox ID বা সর্বজনীন কী টাইপ করুন</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -419,6 +417,10 @@ which may lead to problems with video calls.</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">আপনি নিজেকে বন্ধু হিসাবে যুক্ত করতে পারবেন না!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">বন্ধু ইতিমধ্যে যোগ করা হয়েছে</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -447,10 +449,22 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">আমরা এই ফাইলটিতে আমদানি করার জন্য কোনো পরিচিতি খুঁজে পাইনি!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID বা সর্বজনীন কী</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 বা 64 হেক্সাডেসিমেল অক্ষর</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">শুধু সর্বজনীন কী হিসেবে বৈধ</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">অবৈধ Tox ID বা সর্বজনীন কী বিন্যাস</translation>
     </message>
     <message>
         <source>Message</source>
@@ -468,6 +482,10 @@ which may lead to problems with video calls.</source>
         <source>Send friend requests</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">বন্ধুর অনুরোধ পাঠান</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">অনুরোধ ছাড়া বন্ধু যোগ করুন</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -493,21 +511,10 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">পরিচিতি আমদানি করুন</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, 76 হেক্সাডেসিমেল অক্ষর</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 একটি বৈধ Tox ID নয়</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 হেক্সাডেসিমেল অক্ষর</translation>
     </message>
     <message>
         <source>Add friend</source>
