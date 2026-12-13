@@ -325,10 +325,6 @@ which may lead to problems with video calls.</source>
         <translation>Додај пријатели</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Невалиден Tox ID формат</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translation>Испрати покана за пријателство</translation>
     </message>
@@ -349,8 +345,12 @@ which may lead to problems with video calls.</source>
         <translation>Не може да се додаде пријател</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Внесете го Tox ID на вашиот пријател</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID или јавен клуч, 76 или 64 хексадецимални знаци</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Внесете го Tox ID или јавниот клуч на вашиот пријател</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -364,6 +364,10 @@ which may lead to problems with video calls.</source>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>Не можете да се додадете себеси за пријател!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Пријателот е веќе додаден</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -387,9 +391,22 @@ which may lead to problems with video calls.</source>
         <translation>Не можевме да најдеме контакти за увезување во оваа датотека!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID или јавен клуч</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 или 64 хексадецимални знаци</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Важи само како јавен клуч</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Невалиден Tox ID или формат на јавен клуч</translation>
     </message>
     <message>
         <source>Message</source>
@@ -404,6 +421,10 @@ which may lead to problems with video calls.</source>
     <message>
         <source>Send friend requests</source>
         <translation>Испрати покани за пријателство</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Додај пријател без покана</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -427,21 +448,10 @@ which may lead to problems with video calls.</source>
         <translation>Увези контакти</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, 76 хексадецимални знаци</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 не е валиден Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 хексадецимални знаци</translation>
     </message>
     <message>
         <source>Add friend</source>

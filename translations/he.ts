@@ -355,11 +355,6 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">הוסף חברים</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">פורמט מזהה Tox לא תקין</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">שלח בקשת חברות</translation>
@@ -368,6 +363,36 @@ which may lead to problems with video calls.</source>
         <source>Couldn&apos;t add friend</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">לא ניתן להוסיף חבר</translation>
+    </message>
+    <message>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">מזהה Tox או מפתח ציבורי, 76 או 64 תווים הקסדצימליים</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">הקלד את מזהה ה-Tox או המפתח הציבורי של החבר שלך</translation>
+    </message>
+    <message>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">מזהה Tox או מפתח ציבורי</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 או 64 תווים הקסדצימליים</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">תקין רק כמפתח ציבורי</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">פורמט מזהה Tox או מפתח ציבורי לא תקין</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">הוסף חבר ללא בקשה</translation>
     </message>
     <message>
         <source>Friend requests</source>
@@ -385,11 +410,6 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">דחה</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">הקלד את ה-Tox ID של החבר שלך</translation>
-    </message>
-    <message>
         <source>Friend request message</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">הודעת בקשת חברות</translation>
@@ -404,6 +424,10 @@ which may lead to problems with video calls.</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">אתה לא יכול להוסיף את עצמך כחבר!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">החבר כבר נוסף</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -430,12 +454,6 @@ which may lead to problems with video calls.</source>
         <source>We couldn&apos;t find any contacts to import in this file!</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">לא נמצאו אנשי קשר לייבוא בקובץ זה!</translation>
-    </message>
-    <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">מזהה Tox</translation>
     </message>
     <message>
         <source>Message</source>
@@ -478,21 +496,10 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">ייבוא אנשי קשר</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">מזהה Tox, 76 תווים הקסדצימליים</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 אינו מזהה Tox תקין</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 תווים הקסדצימליים</translation>
     </message>
     <message>
         <source>Add friend</source>
