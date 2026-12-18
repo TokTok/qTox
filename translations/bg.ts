@@ -506,27 +506,27 @@ which may lead to problems with video calls.</source>
     </message>
     <message>
         <source>Write debug log to file</source>
-        <translation type="unfinished">Записване на дневника за отстраняване на дефекти във файл</translation>
+        <translation>Записване на дневника за отстраняване на дефекти във файл</translation>
     </message>
     <message>
         <source>Toxcore log level:</source>
-        <translation type="unfinished">Ниво на дневника на Toxcore:</translation>
+        <translation>Ниво на дневника на Toxcore:</translation>
     </message>
     <message>
         <source>Trace</source>
-        <translation type="unfinished">Проследяване</translation>
+        <translation>Проследяване</translation>
     </message>
     <message>
         <source>Info</source>
-        <translation type="unfinished">Информация</translation>
+        <translation>Информация</translation>
     </message>
     <message>
         <source>Warning</source>
-        <translation type="unfinished">Предупреждение</translation>
+        <translation>Предупреждение</translation>
     </message>
     <message>
         <source>Error</source>
-        <translation type="unfinished">Грешка</translation>
+        <translation>Грешка</translation>
     </message>
     <message>
         <source>Enable IPv6 (recommended)</source>
@@ -988,23 +988,23 @@ so you can save the file on Windows.</source>
     </message>
     <message>
         <source>Resume download?</source>
-        <translation type="unfinished">Продължаване на изтеглянето?</translation>
+        <translation>Продължаване на изтеглянето?</translation>
     </message>
     <message>
         <source>A smaller file with this name already exists. What would you like to do?</source>
-        <translation type="unfinished">Вече има по-малък файл с това име. Какво желаете да направите?</translation>
+        <translation>Вече има по-малък файл с това име. Какво желаете да направите?</translation>
     </message>
     <message>
         <source>Resume</source>
-        <translation type="unfinished">Продължаване</translation>
+        <translation>Продължаване</translation>
     </message>
     <message>
         <source>Overwrite</source>
-        <translation type="unfinished">Презаписване</translation>
+        <translation>Презаписване</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Отказ</translation>
+        <translation>Отказ</translation>
     </message>
     <message>
         <source>Resuming...</source>
