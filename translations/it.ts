@@ -505,7 +505,7 @@ il che può portare a problemi con le videochiamate.</translation>
     </message>
     <message>
         <source>Write debug log to file</source>
-        <translation type="unfinished">Scrivi il log di debug su file</translation>
+        <translation>Scrivi il log di debug su file</translation>
     </message>
     <message>
         <source>Toxcore log level:</source>
