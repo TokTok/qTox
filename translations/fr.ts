@@ -513,7 +513,7 @@ ce qui peut entraîner des problèmes lors des appels vidéo.</translation>
     </message>
     <message>
         <source>Trace</source>
-        <translation type="unfinished">Trace</translation>
+        <translation>Traçage</translation>
     </message>
     <message>
         <source>Info</source>
@@ -990,11 +990,11 @@ afin que vous puissiez enregistrer le fichier sous Windows.</translation>
     </message>
     <message>
         <source>Resume download?</source>
-        <translation>Reprendre téléchargement?</translation>
+        <translation>Reprendre téléchargement&#x202f;?</translation>
     </message>
     <message>
         <source>A smaller file with this name already exists. What would you like to do?</source>
-        <translation>Un fichier plus petit portant ce nom existe déjà. Que voulez-vous faire?</translation>
+        <translation>Un fichier plus petit portant ce nom existe déjà. Que voulez-vous faire&#x202f;?</translation>
     </message>
     <message>
         <source>Resume</source>
@@ -2142,7 +2142,7 @@ Veuillez utiliser une autre image.</translation>
     </message>
     <message>
         <source>The name can&apos;t be empty.</source>
-        <translation>Impossible d&apos;utiliser un nom vide</translation>
+        <translation>Impossible d&apos;utiliser un nom vide.</translation>
     </message>
     <message>
         <source>Empty path</source>
