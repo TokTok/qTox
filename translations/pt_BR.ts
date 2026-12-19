@@ -505,27 +505,27 @@ o que pode causar problemas nas chamadas de vídeo.</translation>
     </message>
     <message>
         <source>Write debug log to file</source>
-        <translation type="unfinished">Gravar o registro de depuração em arquivo</translation>
+        <translation>Gravar o registro de depuração em arquivo</translation>
     </message>
     <message>
         <source>Toxcore log level:</source>
-        <translation type="unfinished">Nível de registro do Toxcore:</translation>
+        <translation>Nível de registro do Toxcore:</translation>
     </message>
     <message>
         <source>Trace</source>
-        <translation type="unfinished">Rastreamento</translation>
+        <translation>Rastreamento</translation>
     </message>
     <message>
         <source>Info</source>
-        <translation type="unfinished">Informação</translation>
+        <translation>Informação</translation>
     </message>
     <message>
         <source>Warning</source>
-        <translation type="unfinished">Aviso</translation>
+        <translation>Aviso</translation>
     </message>
     <message>
         <source>Error</source>
-        <translation type="unfinished">Erro</translation>
+        <translation>Erro</translation>
     </message>
     <message>
         <source>Enable IPv6 (recommended)</source>
@@ -991,23 +991,23 @@ para que você possa salvar o arquivo no Windows.</translation>
     </message>
     <message>
         <source>Resume download?</source>
-        <translation type="unfinished">Continuar o download?</translation>
+        <translation>Continuar o download?</translation>
     </message>
     <message>
         <source>A smaller file with this name already exists. What would you like to do?</source>
-        <translation type="unfinished">Já existe um arquivo menor com este nome. O que deseja fazer?</translation>
+        <translation>Já existe um arquivo menor com este nome. O que deseja fazer?</translation>
     </message>
     <message>
         <source>Resume</source>
-        <translation type="unfinished">Continuar</translation>
+        <translation>Continuar</translation>
     </message>
     <message>
         <source>Overwrite</source>
-        <translation type="unfinished">Sobrescrever</translation>
+        <translation>Sobrescrever</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Cancelar</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Paused</source>
@@ -2144,7 +2144,7 @@ Por favor, escolha outra.</translation>
     </message>
     <message>
         <source>The name can&apos;t be empty.</source>
-        <translation>O nome não pode estar vazio</translation>
+        <translation>O nome não pode estar vazio.</translation>
     </message>
     <message>
         <source>Empty path</source>
