@@ -505,11 +505,11 @@ dadurch kann es zu Problemen bei Videoanrufen kommen.</translation>
     </message>
     <message>
         <source>Write debug log to file</source>
-        <translation type="unfinished">Debug-Protokoll in Datei schreiben</translation>
+        <translation>Debug-Protokoll in Datei schreiben</translation>
     </message>
     <message>
         <source>Toxcore log level:</source>
-        <translation type="unfinished">Toxcore-Protokollstufe:</translation>
+        <translation>Toxcore-Protokollstufe:</translation>
     </message>
     <message>
         <source>Trace</source>
