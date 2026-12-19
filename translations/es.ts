@@ -506,27 +506,27 @@ lo que puede provocar problemas en las videollamadas.</translation>
     </message>
     <message>
         <source>Write debug log to file</source>
-        <translation type="unfinished">Escribir el registro de depuración en un archivo</translation>
+        <translation>Escribir el registro de depuración en un archivo</translation>
     </message>
     <message>
         <source>Toxcore log level:</source>
-        <translation type="unfinished">Nivel de registro de Toxcore:</translation>
+        <translation>Nivel de registro de Toxcore:</translation>
     </message>
     <message>
         <source>Trace</source>
-        <translation type="unfinished">Traza</translation>
+        <translation>Traza</translation>
     </message>
     <message>
         <source>Info</source>
-        <translation type="unfinished">Información</translation>
+        <translation>Información</translation>
     </message>
     <message>
         <source>Warning</source>
-        <translation type="unfinished">Advertencia</translation>
+        <translation>Advertencia</translation>
     </message>
     <message>
         <source>Error</source>
-        <translation type="unfinished">Error</translation>
+        <translation>Error</translation>
     </message>
     <message>
         <source>Enable IPv6 (recommended)</source>
@@ -991,23 +991,23 @@ para que puedas guardar el archivo en Windows.</translation>
     </message>
     <message>
         <source>Resume download?</source>
-        <translation type="unfinished">¿Reanudar descarga?</translation>
+        <translation>¿Reanudar descarga?</translation>
     </message>
     <message>
         <source>A smaller file with this name already exists. What would you like to do?</source>
-        <translation type="unfinished">Ya existe un archivo más pequeño con este nombre. ¿Qué quieres hacer?</translation>
+        <translation>Ya existe un archivo más pequeño con este nombre. ¿Qué quieres hacer?</translation>
     </message>
     <message>
         <source>Resume</source>
-        <translation type="unfinished">Reanudar</translation>
+        <translation>Reanudar</translation>
     </message>
     <message>
         <source>Overwrite</source>
-        <translation type="unfinished">Sobrescribir</translation>
+        <translation>Sobrescribir</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Cancelar</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Paused</source>
@@ -2143,7 +2143,7 @@ Por favor usa otra.</translation>
     </message>
     <message>
         <source>The name can&apos;t be empty.</source>
-        <translation>El nombre no puede estar vacío</translation>
+        <translation>El nombre no puede estar vacío.</translation>
     </message>
     <message>
         <source>Empty path</source>
@@ -3015,9 +3015,8 @@ puede hacer que desaparezca la barra de desplazamiento.</translation>
     <message>
         <source>Number of messages to load from the chat history when scrolling. A number that
 is too low may make the scroll bar disappear.</source>
-        <translation>Número de mensajes a cargar desde el historial de chat al desplazarse. Un
-número demasiado bajo aquí puede hacer que desaparezca la barra de
-desplazamiento.</translation>
+        <translation>Número de mensajes a cargar desde el historial de chat al desplazarse. Un número 
+demasiado bajo aquí puede hacer que desaparezca la barra de desplazamiento.</translation>
     </message>
     <message>
         <source>Chat log chunk size</source>
