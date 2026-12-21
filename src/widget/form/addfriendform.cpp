@@ -26,6 +26,8 @@
 #include <QTabWidget>
 #include <QWindow>
 
+#include <optional>
+
 namespace {
 QString getToxId(const QString& id)
 {
@@ -70,6 +72,7 @@ AddFriendForm::AddFriendForm(ToxId ownId_, Settings& settings_, Style& style_,
     layout.addWidget(&messageLabel);
     layout.addWidget(&message);
     layout.addWidget(&sendButton);
+    layout.addWidget(&addWithoutRequestButton);
     tabWidget->addTab(main, QString());
 
     importContacts = new QWidget(tabWidget);
@@ -98,13 +101,16 @@ AddFriendForm::AddFriendForm(ToxId ownId_, Settings& settings_, Style& style_,
     connect(&toxId, &QLineEdit::textChanged, this, &AddFriendForm::onIdChanged);
     connect(tabWidget, &QTabWidget::currentChanged, this, &AddFriendForm::onCurrentChanged);
     connect(&sendButton, &QPushButton::clicked, this, &AddFriendForm::onSendTriggered);
+    connect(&addWithoutRequestButton, &QPushButton::clicked, this,
+            &AddFriendForm::onAddWithoutRequestTriggered);
     connect(&importSendButton, &QPushButton::clicked, this, &AddFriendForm::onImportSendClicked);
     connect(&importFileButton, &QPushButton::clicked, this, &AddFriendForm::onImportOpenClicked);
     connect(&core, &Core::usernameSet, this, &AddFriendForm::onUsernameSet);
 
     // accessibility stuff
-    toxIdLabel.setAccessibleDescription(tr("Tox ID, 76 hexadecimal characters"));
-    toxId.setAccessibleDescription(tr("Type in your friend's Tox ID"));
+    toxIdLabel.setAccessibleDescription(
+        tr("Tox ID or Tox Public Key, 76 or 64 hexadecimal characters"));
+    toxId.setAccessibleDescription(tr("Type in your friend's Tox ID or Tox Public Key"));
     messageLabel.setAccessibleDescription(tr("Friend request message"));
     message.setAccessibleDescription(tr(
         "Type message to send with the friend request or leave empty to send a default message"));
@@ -190,15 +196,15 @@ void AddFriendForm::onUsernameSet(const QString& username)
 
 void AddFriendForm::addFriend(const QString& idText)
 {
-    const ToxId friendId(idText);
-
-    if (!friendId.isValid()) {
+    if (!ToxId::isValidToxId(idText)) {
         messageBoxManager.showWarning(tr("Couldn't add friend"),
                                       tr("%1 is not a valid Tox ID", "Tox address error").arg(idText));
         return;
     }
 
-    deleteFriendRequest(friendId);
+    const ToxId friendId(idText);
+
+    removeFriendRequest(friendId.getPublicKey());
     if (friendId == ownId) {
         messageBoxManager.showWarning(tr("Couldn't add friend"),
                                       //: When trying to add your own Tox ID as friend
@@ -208,6 +214,34 @@ void AddFriendForm::addFriend(const QString& idText)
     }
 }
 
+void AddFriendForm::addFriendWithoutRequest(const QString& idText)
+{
+    const std::optional<ToxPk> friendPk = ToxId::publicKeyFrom(idText);
+    if (!friendPk) {
+        messageBoxManager.showWarning(tr("Couldn't add friend"),
+                                      tr("%1 is not a valid Tox ID", "Tox address error").arg(idText));
+        return;
+    }
+
+    if (*friendPk == ownId.getPublicKey()) {
+        messageBoxManager.showWarning(tr("Couldn't add friend"),
+                                      //: When trying to add your own Tox ID as friend
+                                      tr("You can't add yourself as a friend!"));
+        return;
+    }
+
+    if (core.hasFriendWithPublicKey(*friendPk)) {
+        messageBoxManager.showWarning(tr("Couldn't add friend"), tr("Friend is already added"));
+        return;
+    }
+
+    // take care of possibly pending requests that may be for the same friend
+    if (removeFriendRequest(*friendPk)) {
+        emit friendRequestsUpdate();
+    }
+    emit friendAddedWithoutRequest(*friendPk);
+}
+
 void AddFriendForm::onSendTriggered()
 {
     const QString id = getToxId(toxId.text());
@@ -215,6 +249,16 @@ void AddFriendForm::onSendTriggered()
 
     toxId.clear();
     message.clear();
+}
+
+void AddFriendForm::onAddWithoutRequestTriggered()
+{
+    // accepting both Tox ID as well as Tox Public Key
+    const QString pk = getToxId(toxId.text());
+    addFriendWithoutRequest(pk);
+
+    toxId.clear();
+    // do not clear the message since we did not use it
 }
 
 void AddFriendForm::onImportSendClicked()
@@ -272,21 +316,30 @@ void AddFriendForm::onIdChanged(const QString& id)
     const QString strippedId = getToxId(id);
 
     const bool isValidId = checkIsValidId(strippedId);
-    const bool isValidOrEmpty = strippedId.isEmpty() || isValidId;
+    const bool isValidPublicKey = ToxId::publicKeyFrom(strippedId).has_value();
+    const bool isValidOrEmpty = strippedId.isEmpty() || isValidId || isValidPublicKey;
 
-    //: Tox ID of the person you're sending a friend request to
-    const QString toxIdText(tr("Tox ID"));
-    //: Tox ID format description
-    const QString toxIdComment(tr("76 hexadecimal characters"));
+    //: Tox ID or Tox Public Key of the person you're adding as a friend
+    const QString toxIdText(tr("Tox ID or Tox Public Key"));
+    //: Tox ID and Tox Public Key format description
+    const QString toxIdComment(tr("76 or 64 hexadecimal characters"));
 
-    const QString labelText =
-        isValidId ? QStringLiteral("%1 (%2)") : QStringLiteral("%1 <font color='red'>(%2)</font>");
+    const QString labelText = isValidId || isValidPublicKey
+                                  ? QStringLiteral("%1 (%2)")
+                                  : QStringLiteral("%1 <font color='red'>(%2)</font>");
     toxIdLabel.setText(labelText.arg(toxIdText, toxIdComment));
     toxId.setStyleSheet(isValidOrEmpty ? QStringLiteral("")
                                        : style.getStylesheet("addFriendForm/toxId.qss", settings));
-    toxId.setToolTip(isValidOrEmpty ? QStringLiteral("") : tr("Invalid Tox ID format"));
+    if (strippedId.isEmpty() || isValidId) {
+        toxId.setToolTip(QString());
+    } else if (isValidPublicKey) {
+        toxId.setToolTip(tr("Valid Tox Public Key format only"));
+    } else {
+        toxId.setToolTip(tr("Invalid Tox ID or Tox Public Key format"));
+    }
 
     sendButton.setEnabled(isValidId);
+    addWithoutRequestButton.setEnabled(isValidPublicKey);
 }
 
 void AddFriendForm::setIdFromClipboard()
@@ -300,16 +353,31 @@ void AddFriendForm::setIdFromClipboard()
     }
 }
 
-void AddFriendForm::deleteFriendRequest(const ToxId& toxId_)
+bool AddFriendForm::removeFriendRequest(const ToxPk& friendPk)
 {
-    const int size = settings.getFriendRequestSize();
-    for (int i = 0; i < size; ++i) {
-        const Settings::Request request = settings.getFriendRequest(i);
-        if (toxId_.getPublicKey() == ToxPk(request.address)) {
-            settings.removeFriendRequest(i);
-            return;
+    const QString address = friendPk.toString();
+
+    // clean up visible request widget if there is one that match
+    const int widgetCount = requestsLayout->count();
+    for (int i = 0; i < widgetCount; ++i) {
+        QWidget* friendWidget = requestsLayout->itemAt(i)->widget();
+        if (friendWidget != nullptr && friendWidget->property("toxId").toString() == address) {
+            removeFriendRequestWidget(friendWidget);
+            break;
         }
     }
+
+    // clean up persistent request record if there is one that match
+    const int size = settings.getFriendRequestSize();
+    for (int i = 0; i < size; ++i) {
+        if (ToxPk(settings.getFriendRequest(i).address) == friendPk) {
+            settings.removeFriendRequest(i);
+            settings.savePersonal();
+            return true;
+        }
+    }
+
+    return false;
 }
 
 void AddFriendForm::onFriendRequestAccepted()
@@ -356,6 +424,7 @@ void AddFriendForm::retranslateUi()
     importFileButton.setText(tr("Open"));
     importSendButton.setText(tr("Send friend requests"));
     sendButton.setText(tr("Send friend request"));
+    addWithoutRequestButton.setText(tr("Add friend without request"));
     //: Default message in friend requests if the field is left blank. Write something appropriate!
     message.setPlaceholderText(tr("%1 here! Tox me maybe?").arg(lastUsername));
     importMessage.setPlaceholderText(message.placeholderText());
@@ -384,6 +453,7 @@ void AddFriendForm::retranslateUi()
 void AddFriendForm::addFriendRequestWidget(const QString& friendAddress_, const QString& message_)
 {
     auto* friendWidget = new QWidget(tabWidget);
+    friendWidget->setProperty("toxId", friendAddress_);
     auto* friendLayout = new QHBoxLayout(friendWidget);
     auto* horLayout = new QVBoxLayout();
     horLayout->setContentsMargins(0, 0, 0, 0);

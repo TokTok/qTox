@@ -368,11 +368,6 @@ gjë që mund të shkaktojë probleme me thirrjet video.</translation>
         <translation type="unfinished">Shto miq</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Format i pavlefshëm i Tox ID</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Dërgo kërkesë për miqësi</translation>
@@ -398,9 +393,12 @@ gjë që mund të shkaktojë probleme me thirrjet video.</translation>
         <translation type="unfinished">Nuk mund të shtohej mik</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Shkruani Tox ID-në e mikut tuaj</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID ose çelës publik, 76 ose 64 karaktere heksadecimale</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Shkruani Tox ID-në ose çelësin publik të mikut tuaj</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -417,6 +415,10 @@ gjë që mund të shkaktojë probleme me thirrjet video.</translation>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Nuk mund ta shtosh veten si mik!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Miku është shtuar tashmë</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -445,10 +447,22 @@ gjë që mund të shkaktojë probleme me thirrjet video.</translation>
         <translation type="unfinished">Nuk gjetëm asnjë kontakt për të importuar në këtë skedar!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID ose çelës publik</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 ose 64 karaktere heksadecimale</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">I vlefshëm vetëm si çelës publik</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Format i pavlefshëm i Tox ID ose i çelësit publik</translation>
     </message>
     <message>
         <source>Message</source>
@@ -466,6 +480,10 @@ gjë që mund të shkaktojë probleme me thirrjet video.</translation>
         <source>Send friend requests</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Dërgo kërkesa për miqësi</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Shto mik pa kërkesë</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -491,21 +509,10 @@ gjë që mund të shkaktojë probleme me thirrjet video.</translation>
         <translation type="unfinished">Importoni kontakte</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, 76 karaktere heksadecimale</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 nuk është Tox ID i vlefshëm</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 karaktere heksadecimale</translation>
     </message>
     <message>
         <source>Add friend</source>

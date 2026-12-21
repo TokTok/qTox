@@ -326,10 +326,6 @@ wat tot problemen met videogesprekken kan leiden.</translation>
         <translation>Vrienden toevoegen</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Ongeldig Tox-ID-formaat</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translation>Vriendschapsverzoek sturen</translation>
     </message>
@@ -350,8 +346,12 @@ wat tot problemen met videogesprekken kan leiden.</translation>
         <translation>Kon vriend niet toevoegen</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Geef de Tox-ID van uw vriend in</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox-ID of publieke sleutel, 76 of 64 hexadecimale tekens</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Geef de Tox-ID of publieke sleutel van uw vriend in</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -365,6 +365,10 @@ wat tot problemen met videogesprekken kan leiden.</translation>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>U kunt uzelf niet als vriend toevoegen!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Vriend is al toegevoegd</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -388,9 +392,22 @@ wat tot problemen met videogesprekken kan leiden.</translation>
         <translation>We konden in dit bestand geen contacten vinden om te importeren!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox-ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox-ID of publieke sleutel</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 of 64 hexadecimale tekens</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Enkel geldig als publieke sleutel</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Ongeldig formaat voor Tox-ID of publieke sleutel</translation>
     </message>
     <message>
         <source>Message</source>
@@ -405,6 +422,10 @@ wat tot problemen met videogesprekken kan leiden.</translation>
     <message>
         <source>Send friend requests</source>
         <translation>Vriendschapsverzoeken sturen</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Vriend zonder verzoek toevoegen</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -427,21 +448,10 @@ wat tot problemen met videogesprekken kan leiden.</translation>
         <translation>Contacten importeren</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox-ID, 76 hexadecimale tekens</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 is geen geldige Tox-ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 hexadecimale tekens</translation>
     </message>
     <message>
         <source>Add friend</source>

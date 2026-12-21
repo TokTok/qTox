@@ -330,10 +330,6 @@ which may lead to problems with video calls.</source>
         <translation>친구 추가</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Tox ID 형식이 정확하지 않습니다</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translation>친구 요청 보내기</translation>
     </message>
@@ -354,8 +350,12 @@ which may lead to problems with video calls.</source>
         <translation>친구를 추가할 수 없습니다</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>친구의 Tox ID를 입력하세요</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID 또는 공개 키, 76개 또는 64개의 16진수 문자</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">친구의 Tox ID 또는 공개 키를 입력하세요</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -369,6 +369,10 @@ which may lead to problems with video calls.</source>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>자신을 친구로 추가할 수 없습니다!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">이미 추가된 친구입니다</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -396,9 +400,22 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">이 파일에서 가져올 연락처를 찾을 수 없습니다!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation type="unfinished">Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID 또는 공개 키</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76개 또는 64개의 16진수 문자</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">공개 키로만 유효합니다</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Tox ID 또는 공개 키 형식이 정확하지 않습니다</translation>
     </message>
     <message>
         <source>Message</source>
@@ -413,6 +430,10 @@ which may lead to problems with video calls.</source>
     <message>
         <source>Send friend requests</source>
         <translation>친구 요청 보내기</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">요청 없이 친구 추가</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -438,21 +459,10 @@ which may lead to problems with video calls.</source>
         <translation type="unfinished">연락처 가져오기</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, 76개의 16진수 문자</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1은(는) 잘못된 Tox ID입니다</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76개의 16진수 문자</translation>
     </message>
     <message>
         <source>Add friend</source>
