@@ -312,6 +312,20 @@ jobs:
         .ci-scripts/smoke-test.sh
         test/resources/profile
 
+  appimage-filc:
+    name: AppImage (Fil-C)
+    uses: TokTok/ci-tools/.github/workflows/deploy-appimage.yml@master
+    needs: [prepare]
+    with:
+      docker-service: filc-appimage
+      artifact-suffix: -filc
+      cmake-args: -D STRICT_OPTIONS=ON
+      screenshot: true
+      smoke-test: .ci-scripts/smoke-test.sh
+      test-files: |
+        .ci-scripts/smoke-test.sh
+        test/resources/profile
+
   flatpak:
     name: Flatpak
     uses: TokTok/ci-tools/.github/workflows/deploy-flatpak.yml@master

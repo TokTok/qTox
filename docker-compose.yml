@@ -60,6 +60,9 @@ services:
   fedora:
     image: ghcr.io/toktok/qtox:fedora
     <<: *shared_params
+  filc-appimage:
+    image: ghcr.io/toktok/qtox:filc-appimage
+    <<: *shared_params
   flatpak:
     image: ghcr.io/toktok/qtox:flatpak-builder
     # Flatpak build uses pivot_root() in tcl build
