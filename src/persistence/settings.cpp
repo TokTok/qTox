@@ -703,6 +703,26 @@ void Settings::loadPersonal(const Profile& profile, bool newProfile)
     });
 }
 
+void Settings::unloadPersonal(const Profile& profile)
+{
+    // Run on settingsThread because the save timer reads loadedProfile there.
+    if (QThread::currentThread() != settingsThread) {
+        QMetaObject::invokeMethod(this, [this, &profile] { unloadPersonal(profile); }, Qt::BlockingQueuedConnection);
+        return;
+    }
+
+    const QMutexLocker<QRecursiveMutex> locker{&bigLock};
+    if (loadedProfile != &profile) {
+        return;
+    }
+    if (saveTimer->isActive()) {
+        saveTimer->stop();
+        saveGlobal();
+        savePersonal(profile.getName(), profile.getPasskey());
+    }
+    loadedProfile = nullptr;
+}
+
 void Settings::resetToDefault()
 {
     // To stop saving

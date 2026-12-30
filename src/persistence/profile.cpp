@@ -382,7 +382,10 @@ void Profile::save()
     ProfileLocker::unlock();
 }
 
-Profile::~Profile() = default;
+Profile::~Profile()
+{
+    settings.unloadPersonal(*this);
+}
 
 /**
  * @brief Lists all the files in the config dir with a given extension
@@ -855,6 +858,8 @@ QStringList Profile::remove()
             i--;
         }
     }
+    // Saving settings later would bring the file back.
+    settings.unloadPersonal(*this);
     const QString path = paths.getSettingsDirPath() + name;
     ProfileLocker::unlock();
 

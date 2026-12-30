@@ -151,6 +151,8 @@ public:
 
     void loadGlobal();
     void loadPersonal(const Profile& profile, bool newProfile);
+    /** Flush pending changes and detach @p profile before destruction. */
+    void unloadPersonal(const Profile& profile);
 
     void resetToDefault();
 

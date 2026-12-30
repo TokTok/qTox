@@ -5,6 +5,9 @@
 #include "src/persistence/settings.h"
 
 #include "src/persistence/paths.h"
+#include "src/persistence/profile.h"
+#include "src/persistence/settingsserializer.h"
+#include "src/video/camerasource.h"
 #include "src/widget/tool/imessageboxmanager.h"
 
 #include <QDebug>
@@ -12,6 +15,9 @@
 #include <QTemporaryDir>
 #include <QTest>
 #include <QThread>
+
+#include <limits>
+#include <memory>
 
 class MockMessageBoxManager : public IMessageBoxManager
 {
@@ -82,6 +88,8 @@ private slots:
     void testAutoSaveGlobal();
     void testAutoSaveDebounce();
     void testLogSettings();
+    void testProfileClosedBeforeSave();
+    void testRemovedProfileIsNotSaved();
 };
 
 void TestSettings::testAutoSaveGlobal()
@@ -175,6 +183,62 @@ void TestSettings::testLogSettings()
     s.beginGroup("Advanced");
     QCOMPARE(s.value("toxcoreLogLevel").toInt(), static_cast<int>(Settings::ToxcoreLogLevel::Trace));
     QVERIFY(!s.value("logToFile", true).toBool());
+}
+
+/**
+ * @brief Settings can still change after logging out, before the profile is gone.
+ */
+void TestSettings::testProfileClosedBeforeSave()
+{
+    const QTemporaryDir tempDir;
+    QVERIFY(tempDir.isValid());
+
+    MockMessageBoxManager messageBoxManager;
+    Settings settings(messageBoxManager, Paths::Portable::Portable);
+    settings.getPaths().setPortablePath(tempDir.path());
+    settings.setSaveTimerInterval(std::numeric_limits<int>::max());
+    CameraSource cameraSource(settings);
+    std::unique_ptr<Profile> profile =
+        Profile::createProfile("alice", {}, settings, nullptr, cameraSource, messageBoxManager);
+    QVERIFY(profile != nullptr);
+    QVERIFY(settings.getTypingNotification());
+    profile->save();
+
+    settings.setTypingNotification(false);
+    profile.reset();
+    // This also happens when qTox quits.
+    settings.savePersonal();
+    settings.sync();
+
+    SettingsSerializer saved(tempDir.filePath("alice.ini"));
+    saved.load();
+    saved.beginGroup("Privacy");
+    QVERIFY(!saved.value("typingNotification", true).toBool());
+}
+
+void TestSettings::testRemovedProfileIsNotSaved()
+{
+    const QTemporaryDir tempDir;
+    QVERIFY(tempDir.isValid());
+
+    MockMessageBoxManager messageBoxManager;
+    Settings settings(messageBoxManager, Paths::Portable::Portable);
+    settings.getPaths().setPortablePath(tempDir.path());
+    settings.setSaveTimerInterval(std::numeric_limits<int>::max());
+    CameraSource cameraSource(settings);
+    const std::unique_ptr<Profile> profile =
+        Profile::createProfile("alice", {}, settings, nullptr, cameraSource, messageBoxManager);
+    QVERIFY(profile != nullptr);
+    settings.savePersonal();
+    settings.sync();
+    QVERIFY(QFile::exists(tempDir.filePath("alice.ini")));
+
+    settings.setTypingNotification(false);
+    QCOMPARE(profile->remove(), QStringList{});
+    settings.savePersonal();
+    settings.sync();
+
+    QVERIFY(!QFile::exists(tempDir.filePath("alice.ini")));
 }
 
 QTEST_MAIN(TestSettings)
