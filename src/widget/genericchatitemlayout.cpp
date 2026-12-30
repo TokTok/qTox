@@ -36,21 +36,8 @@ void GenericChatItemLayout::addSortedWidget(GenericChatItemWidget* widget, int s
 
 int GenericChatItemLayout::indexOfSortedWidget(GenericChatItemWidget* widget) const
 {
-    if (layout->isEmpty())
-        return -1;
-
-    const int index = indexOfClosestSortedWidget(widget);
-
-    if (index >= layout->count())
-        return -1;
-
-    auto* atMid = qobject_cast<GenericChatItemWidget*>(layout->itemAt(index)->widget());
-    assert(atMid != nullptr);
-
-    if (atMid == widget)
-        return index;
-
-    return -1;
+    // The widget may have been renamed since it was added, so it can't be found by name.
+    return layout->indexOf(widget);
 }
 
 bool GenericChatItemLayout::existsSortedWidget(GenericChatItemWidget* widget) const
@@ -60,19 +47,7 @@ bool GenericChatItemLayout::existsSortedWidget(GenericChatItemWidget* widget) co
 
 void GenericChatItemLayout::removeSortedWidget(GenericChatItemWidget* widget)
 {
-    if (layout->isEmpty())
-        return;
-
-    const int index = indexOfClosestSortedWidget(widget);
-
-    if (layout->itemAt(index) == nullptr)
-        return;
-
-    auto* atMid = qobject_cast<GenericChatItemWidget*>(layout->itemAt(index)->widget());
-    assert(atMid != nullptr);
-
-    if (atMid == widget)
-        layout->removeWidget(widget);
+    layout->removeWidget(widget);
 }
 
 void GenericChatItemLayout::search(const QString& searchString, bool hideAll)

@@ -1451,6 +1451,14 @@ li tepsiyê bigire.</translation>
     </message>
 </context>
 <context>
+    <name>GroupForm</name>
+    <message>
+        <source>Couldn&apos;t set the group password. Try a shorter one.</source>
+        <translatorcomment>Automated translation.</translatorcomment>
+        <translation type="unfinished">Şîfreya komê nehat mîhengkirin. Yeke kurttir biceribîne.</translation>
+    </message>
+</context>
+<context>
     <name>IdentitySettings</name>
     <message>
         <source>Public Information</source>
@@ -2677,6 +2685,21 @@ Ev ID koda NoSpam (şîn) û checksum (gewr) dihewîne.</translation>
         <source>Database version (%1) is newer than we currently support (%2). Please upgrade qTox.</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Guhertoya daneyarê (%1) ji ya ku em niha piştgirî dikin (%2) nûtir e. Ji kerema xwe qTox nûve bike.</translation>
+    </message>
+    <message>
+        <source>Wrong group password. Join the group again to try a different password.</source>
+        <translatorcomment>Automated translation.</translatorcomment>
+        <translation type="unfinished">Şîfreya komê şaş e. Ji bo ceribandina şîfreyeke din dîsa tevlî komê bibe.</translation>
+    </message>
+    <message>
+        <source>The group is full. Join it again later.</source>
+        <translatorcomment>Automated translation.</translatorcomment>
+        <translation type="unfinished">Kom tije ye. Paşê dîsa tevlî bibe.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the group.</source>
+        <translatorcomment>Automated translation.</translatorcomment>
+        <translation type="unfinished">Tu ji komê hatî derxistin.</translation>
     </message>
 </context>
 <context>

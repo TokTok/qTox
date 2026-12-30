@@ -9,11 +9,14 @@
         <file>img/add.svg</file>
         <file>img/avatar_mask.svg</file>
         <file>img/caps_lock.svg</file>
+        <file>img/close.svg</file>
         <file>img/conference_dark.svg</file>
         <file>img/conference.svg</file>
         <file>img/contact_dark.svg</file>
         <file>img/contact.svg</file>
         <file>img/debug.svg</file>
+        <file>img/group_dark.svg</file>
+        <file>img/group.svg</file>
         <file>img/icons/qtox.svg</file>
         <file>img/login_logo.svg</file>
         <file>img/others/logout-icon.svg</file>

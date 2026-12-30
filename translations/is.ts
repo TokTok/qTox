@@ -1247,6 +1247,13 @@ svo hægt sé að vista skrána á Windows.</translation>
     </message>
 </context>
 <context>
+    <name>FriendChatroom</name>
+    <message>
+        <source>Group %1</source>
+        <translation type="unfinished">Hópur %1</translation>
+    </message>
+</context>
+<context>
     <name>FriendListWidget</name>
     <message>
         <source>Today</source>
@@ -1322,6 +1329,19 @@ svo hægt sé að vista skrána á Windows.</translation>
         <source>Invite to conference &apos;%1&apos;</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Bjóða á ráðstefnuna &apos;%1&apos;</translation>
+    </message>
+    <message>
+        <source>Invite to group</source>
+        <comment>Menu to invite a friend to a group</comment>
+        <translation type="unfinished">Bjóða í hóp</translation>
+    </message>
+    <message>
+        <source>To new group</source>
+        <translation type="unfinished">Í nýjan hóp</translation>
+    </message>
+    <message>
+        <source>Invite to group &apos;%1&apos;</source>
+        <translation type="unfinished">Bjóða í hópinn &apos;%1&apos;</translation>
     </message>
     <message>
         <source>Set alias...</source>
@@ -1632,6 +1652,275 @@ en lokast ekki alveg.</translation>
         <source>Are you sure that you want to clear all displayed messages?</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Ertu viss um að þú viljir hreinsa öll birt skilaboð?</translation>
+    </message>
+</context>
+<context>
+    <name>Group</name>
+    <message>
+        <source>Group %1</source>
+        <translation type="unfinished">Hópur %1</translation>
+    </message>
+</context>
+<context>
+    <name>GroupForm</name>
+    <message>
+        <source>No topic</source>
+        <translation type="unfinished">Ekkert umræðuefni</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n user(s) in chat</source>
+        <comment>Number of users in chat</comment>
+        <translation type="unfinished">
+            <numerusform>%n notandi í spjalli</numerusform>
+            <numerusform>%n notendur í spjalli</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>mute</source>
+        <translation type="unfinished">þagga</translation>
+    </message>
+    <message>
+        <source>unmute</source>
+        <translation type="unfinished">kveikja á hljóði</translation>
+    </message>
+    <message>
+        <source>copy peer ID</source>
+        <translation type="unfinished">afrita auðkenni þátttakanda</translation>
+    </message>
+    <message>
+        <source>promote to moderator</source>
+        <translation type="unfinished">gera að stjórnanda</translation>
+    </message>
+    <message>
+        <source>demote to user</source>
+        <translation type="unfinished">lækka í notanda</translation>
+    </message>
+    <message>
+        <source>kick from group</source>
+        <translation type="unfinished">sparka úr hópnum</translation>
+    </message>
+    <message>
+        <source>private message</source>
+        <translation type="unfinished">einkaskilaboð</translation>
+    </message>
+    <message>
+        <source>Copy topic</source>
+        <translation type="unfinished">Afrita umræðuefni</translation>
+    </message>
+    <message>
+        <source>Copy group ID</source>
+        <translation type="unfinished">Afrita auðkenni hóps</translation>
+    </message>
+    <message>
+        <source>Set topic...</source>
+        <translation type="unfinished">Stilla umræðuefni...</translation>
+    </message>
+    <message>
+        <source>Set nickname...</source>
+        <translation type="unfinished">Stilla gælunafn...</translation>
+    </message>
+    <message>
+        <source>My status</source>
+        <translation type="unfinished">Staðan mín</translation>
+    </message>
+    <message>
+        <source>Online</source>
+        <translation type="unfinished">Á netinu</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation type="unfinished">Fjarverandi</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation type="unfinished">Upptekinn</translation>
+    </message>
+    <message>
+        <source>Remove group password</source>
+        <translation type="unfinished">Fjarlægja lykilorð hóps</translation>
+    </message>
+    <message>
+        <source>Set group password...</source>
+        <translation type="unfinished">Stilla lykilorð hóps...</translation>
+    </message>
+    <message>
+        <source>Set member limit...</source>
+        <translation type="unfinished">Stilla hámarksfjölda meðlima...</translation>
+    </message>
+    <message>
+        <source>Lock topic</source>
+        <translation type="unfinished">Læsa umræðuefni</translation>
+    </message>
+    <message>
+        <source>Who can speak</source>
+        <translation type="unfinished">Hverjir mega skrifa</translation>
+    </message>
+    <message>
+        <source>Everyone</source>
+        <translation type="unfinished">Allir</translation>
+    </message>
+    <message>
+        <source>Moderators and the founder</source>
+        <translation type="unfinished">Stjórnendur og stofnandi</translation>
+    </message>
+    <message>
+        <source>Only the founder</source>
+        <translation type="unfinished">Aðeins stofnandi</translation>
+    </message>
+    <message>
+        <source>Group visibility</source>
+        <translation type="unfinished">Sýnileiki hóps</translation>
+    </message>
+    <message>
+        <source>Public (join by ID)</source>
+        <translation type="unfinished">Opinn (aðild með auðkenni)</translation>
+    </message>
+    <message>
+        <source>Private (invite only)</source>
+        <translation type="unfinished">Lokaður (aðeins með boði)</translation>
+    </message>
+    <message>
+        <source>Set group password</source>
+        <translation type="unfinished">Stilla lykilorð hóps</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation type="unfinished">Lykilorð:</translation>
+    </message>
+    <message>
+        <source>Set nickname</source>
+        <translation type="unfinished">Stilla gælunafn</translation>
+    </message>
+    <message>
+        <source>Nickname:</source>
+        <translation type="unfinished">Gælunafn:</translation>
+    </message>
+    <message>
+        <source>Set member limit</source>
+        <translation type="unfinished">Stilla hámarksfjölda meðlima</translation>
+    </message>
+    <message>
+        <source>Member limit:</source>
+        <translation type="unfinished">Hámarksfjöldi meðlima:</translation>
+    </message>
+    <message>
+        <source>Set group topic</source>
+        <translation type="unfinished">Stilla umræðuefni hóps</translation>
+    </message>
+    <message>
+        <source>Topic:</source>
+        <translation type="unfinished">Umræðuefni:</translation>
+    </message>
+    <message>
+        <source>Private message to %1</source>
+        <translation type="unfinished">Einkaskilaboð til %1</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t set the group password. Try a shorter one.</source>
+        <translatorcomment>Automated translation.</translatorcomment>
+        <translation type="unfinished">Ekki tókst að stilla lykilorð hópsins. Prófaðu styttra.</translation>
+    </message>
+</context>
+<context>
+    <name>GroupInviteForm</name>
+    <message>
+        <source>Create group</source>
+        <translation type="unfinished">Búa til hóp</translation>
+    </message>
+    <message>
+        <source>Enter a name for the group</source>
+        <translation type="unfinished">Sláðu inn heiti á hópinn</translation>
+    </message>
+    <message>
+        <source>Group name cannot be empty.</source>
+        <translation type="unfinished">Heiti hóps má ekki vera tómt.</translation>
+    </message>
+    <message>
+        <source>Join group by ID</source>
+        <translation type="unfinished">Ganga í hóp með auðkenni</translation>
+    </message>
+    <message>
+        <source>Enter the group ID (64 hex characters):</source>
+        <translation type="unfinished">Sláðu inn auðkenni hópsins (64 sextándakerfisstafir):</translation>
+    </message>
+    <message>
+        <source>Invalid group ID. Expected 64 hex characters.</source>
+        <translation type="unfinished">Ógilt auðkenni hóps. Búist var við 64 sextándakerfisstöfum.</translation>
+    </message>
+    <message>
+        <source>Group password (optional)</source>
+        <translation type="unfinished">Lykilorð hóps (valfrjálst)</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation type="unfinished">Lykilorð:</translation>
+    </message>
+    <message>
+        <source>Group ID cannot be empty.</source>
+        <translation type="unfinished">Auðkenni hóps má ekki vera tómt.</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation type="unfinished">Hópar</translation>
+    </message>
+    <message>
+        <source>Create new group</source>
+        <translation type="unfinished">Búa til nýjan hóp</translation>
+    </message>
+    <message>
+        <source>Group invites</source>
+        <translation type="unfinished">Boð í hópa</translation>
+    </message>
+</context>
+<context>
+    <name>GroupInviteWidget</name>
+    <message>
+        <source>Invited by %1 to %2 on %3 at %4.</source>
+        <translation type="unfinished">Boðið af %1 í %2 þann %3 kl. %4.</translation>
+    </message>
+    <message>
+        <source>Join</source>
+        <translation type="unfinished">Taka þátt</translation>
+    </message>
+    <message>
+        <source>Decline</source>
+        <translation type="unfinished">Hafna</translation>
+    </message>
+</context>
+<context>
+    <name>GroupWidget</name>
+    <message>
+        <source>Open chat in new window</source>
+        <translation type="unfinished">Opna spjall í nýjum glugga</translation>
+    </message>
+    <message>
+        <source>Remove chat from this window</source>
+        <translation type="unfinished">Fjarlægja spjall úr þessum glugga</translation>
+    </message>
+    <message>
+        <source>Set alias...</source>
+        <translation type="unfinished">Setja gælunafn...</translation>
+    </message>
+    <message>
+        <source>Quit group</source>
+        <comment>Menu to quit a group</comment>
+        <translation type="unfinished">Yfirgefa hóp</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n user(s) in chat</source>
+        <comment>Number of users in chat</comment>
+        <translation type="unfinished">
+            <numerusform>%n notandi í spjalli</numerusform>
+            <numerusform>%n notendur í spjalli</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>New message</source>
+        <translation type="unfinished">Ný skilaboð</translation>
+    </message>
+    <message>
+        <source>Online</source>
+        <translation type="unfinished">Á netinu</translation>
     </message>
 </context>
 <context>
@@ -2112,6 +2401,18 @@ Ef þú glatar lykilorðinu er engin leið að endurheimta það.
         <translation type="unfinished">Opna síðu til að stjórna ráðstefnum</translation>
     </message>
     <message>
+        <source>Create a group</source>
+        <translation type="unfinished">Búa til hóp</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation type="unfinished">Hópur</translation>
+    </message>
+    <message>
+        <source>Open group management page</source>
+        <translation type="unfinished">Opna umsjónarsíðu hópa</translation>
+    </message>
+    <message>
         <source>File transfers history</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Skráaflutningsferill</translation>
@@ -2274,6 +2575,10 @@ Ef þú glatar lykilorðinu er engin leið að endurheimta það.
         <translation type="unfinished">Ný skilaboð á ráðstefnu</translation>
     </message>
     <message>
+        <source>New group message</source>
+        <translation type="unfinished">Ný hópskilaboð</translation>
+    </message>
+    <message>
         <source>Incoming file transfer</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Skrá berst</translation>
@@ -2293,6 +2598,14 @@ Ef þú glatar lykilorðinu er engin leið að endurheimta það.
         <source>%1 invites you to join a conference.</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 býður þér að taka þátt í ráðstefnu.</translation>
+    </message>
+    <message>
+        <source>Group invite received</source>
+        <translation type="unfinished">Boð í hóp móttekið</translation>
+    </message>
+    <message>
+        <source>%1 invites you to join a group.</source>
+        <translation type="unfinished">%1 býður þér að ganga í hóp.</translation>
     </message>
     <message>
         <source>Friend request received</source>
@@ -2877,6 +3190,11 @@ Auðkennið inniheldur NoSpam-kóðann (blár) og gátsummuna (grá).</translati
         <translation type="unfinished">útilokaður</translation>
     </message>
     <message>
+        <source>private</source>
+        <comment>Label for private group messages</comment>
+        <translation type="unfinished">einka</translation>
+    </message>
+    <message>
         <source>Reformatting text...</source>
         <comment>Waiting for text to be reformatted</comment>
         <translatorcomment>Automated translation.</translatorcomment>
@@ -3042,6 +3360,21 @@ Auðkennið inniheldur NoSpam-kóðann (blár) og gátsummuna (grá).</translati
         <source>Database version (%1) is newer than we currently support (%2). Please upgrade qTox.</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Gagnagrunnsútgáfa (%1) er nýrri en við styðjum eins og er (%2). Vinsamlegast uppfærðu qTox.</translation>
+    </message>
+    <message>
+        <source>Wrong group password. Join the group again to try a different password.</source>
+        <translatorcomment>Automated translation.</translatorcomment>
+        <translation type="unfinished">Rangt lykilorð hóps. Gakktu aftur í hópinn til að prófa annað lykilorð.</translation>
+    </message>
+    <message>
+        <source>The group is full. Join it again later.</source>
+        <translatorcomment>Automated translation.</translatorcomment>
+        <translation type="unfinished">Hópurinn er fullur. Gakktu aftur í hann síðar.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the group.</source>
+        <translatorcomment>Automated translation.</translatorcomment>
+        <translation type="unfinished">Þér var sparkað úr hópnum.</translation>
     </message>
 </context>
 <context>
@@ -3683,6 +4016,19 @@ tala getur valdið því að skrunstikan hverfi.</translation>
         <translation type="unfinished">Nafnið þitt</translation>
     </message>
     <message>
+        <source>Group invites</source>
+        <comment>title of the window</comment>
+        <translation type="unfinished">Boð í hópa</translation>
+    </message>
+    <message>
+        <source>Group password (optional)</source>
+        <translation type="unfinished">Lykilorð hóps (valfrjálst)</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation type="unfinished">Lykilorð:</translation>
+    </message>
+    <message>
         <source>Create new conference...</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Búa til nýja ráðstefnu...</translation>
@@ -3691,6 +4037,13 @@ tala getur valdið því að skrunstikan hverfi.</translation>
         <source>Create new circle...</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Bæta við nýjum hring...</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new group invite(s)</source>
+        <translation type="unfinished">
+            <numerusform>%n nýtt boð í hóp</numerusform>
+            <numerusform>%n ný boð í hópa</numerusform>
+        </translation>
     </message>
     <message>
         <source>By Name</source>
@@ -3726,6 +4079,10 @@ tala getur valdið því að skrunstikan hverfi.</translation>
         <source>Conferences</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Ráðstefnur</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation type="unfinished">Hópar</translation>
     </message>
     <message>
         <source>Search Contacts</source>

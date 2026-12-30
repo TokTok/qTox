@@ -1449,6 +1449,14 @@ invese de sarar sù tuta.</translation>
     </message>
 </context>
 <context>
+    <name>GroupForm</name>
+    <message>
+        <source>Couldn&apos;t set the group password. Try a shorter one.</source>
+        <translatorcomment>Automated translation.</translatorcomment>
+        <translation type="unfinished">No se ga podesto métar ła password de&apos;l grupo. Prova co una pì curta.</translation>
+    </message>
+</context>
+<context>
     <name>IdentitySettings</name>
     <message>
         <source>Public Information</source>
@@ -2676,6 +2684,21 @@ Sconpàrtilo co i to amighi par scumisiar a ciacołar.
         <source>Database version (%1) is newer than we currently support (%2). Please upgrade qTox.</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation>Ła version de&apos;l database (%1) l&apos;è pì nova de cueła che podemo doparar (%2). Par piazer, ajorna qTox.</translation>
+    </message>
+    <message>
+        <source>Wrong group password. Join the group again to try a different password.</source>
+        <translatorcomment>Automated translation.</translatorcomment>
+        <translation type="unfinished">Ła password de&apos;l grupo ła ze zbałià. Zóntate da novo al grupo par provar na altra password.</translation>
+    </message>
+    <message>
+        <source>The group is full. Join it again later.</source>
+        <translatorcomment>Automated translation.</translatorcomment>
+        <translation type="unfinished">El grupo el ze pien. Zóntate da novo pì tardi.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the group.</source>
+        <translatorcomment>Automated translation.</translatorcomment>
+        <translation type="unfinished">Te si stà butà fóra da&apos;l grupo.</translation>
     </message>
 </context>
 <context>

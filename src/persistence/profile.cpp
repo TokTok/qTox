@@ -883,9 +883,7 @@ QStringList Profile::remove()
         qWarning() << "Could not remove file" << dbPath;
     }
 
-    history.reset();
-    database.reset();
-
+    // The chats still use the history until the main window is gone.
     return ret;
 }
 

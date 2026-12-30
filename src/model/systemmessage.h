@@ -32,6 +32,9 @@ enum class SystemMessageType
     selfLeftConference,
     userWentOffline,
     userWentOfflineDuringCall,
+    groupPasswordRejected,
+    groupFull,
+    groupKicked,
 };
 
 struct SystemMessage
@@ -78,6 +81,13 @@ struct SystemMessage
             return QObject::tr("The call was terminated because %1 unexpectedly went offline. %2")
                 .arg(args[0])
                 .arg(args[1]);
+        case SystemMessageType::groupPasswordRejected:
+            return QObject::tr(
+                "Wrong group password. Join the group again to try a different password.");
+        case SystemMessageType::groupFull:
+            return QObject::tr("The group is full. Join it again later.");
+        case SystemMessageType::groupKicked:
+            return QObject::tr("You were kicked from the group.");
         }
         return {};
     }
