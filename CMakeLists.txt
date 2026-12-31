@@ -309,6 +309,10 @@ set(${BINARY_NAME}_SOURCES
     src/core/icoreconferencemessagesender.h
     src/core/icoreconferencequery.cpp
     src/core/icoreconferencequery.h
+    src/core/icoregroupmessagesender.cpp
+    src/core/icoregroupmessagesender.h
+    src/core/icoregroupquery.cpp
+    src/core/icoregroupquery.h
     src/core/icoreidhandler.cpp
     src/core/icoreidhandler.h
     src/core/idebugsettings.cpp
@@ -324,6 +328,8 @@ set(${BINARY_NAME}_SOURCES
     src/core/toxid.h
     src/core/conferenceid.cpp
     src/core/conferenceid.h
+    src/core/groupid.cpp
+    src/core/groupid.h
     src/core/toxlogger.cpp
     src/core/toxlogger.h
     src/core/toxoptions.cpp
