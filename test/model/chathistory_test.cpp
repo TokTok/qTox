@@ -142,6 +142,7 @@ private slots:
     void testHistoryLoading();
     void testHistorySearch();
     void testClosedWhileSending();
+    void testRecipientIsSaved();
 
 private:
     std::unique_ptr<QTemporaryFile> dbFile;
@@ -265,6 +266,28 @@ void TestChatHistory::testClosedWhileSending()
     QCOMPARE(messageDispatcher->sentMessages.size(), count);
     QCOMPARE(reopened.at(ChatLogIdx(0)).getContentAsMessage().state, MessageState::complete);
     QCOMPARE(reopened.at(ChatLogIdx(count - 1)).getContentAsMessage().state, MessageState::broken);
+}
+
+void TestChatHistory::testRecipientIsSaved()
+{
+    const ToxPk self = idHandler->getSelfPublicKey();
+    const ToxPk recipient{QByteArray(ToxPk::size, 'r')};
+    const QDateTime now = QDateTime::currentDateTime();
+    history->addNewMessage(f->getPersistentId(), "public", self, now, false, "Self");
+    history->addNewMessage(f->getPersistentId(), "private", self, now, false, "Self", {}, recipient,
+                           "Recipient");
+    db->sync();
+
+    for (const auto& messages : {
+             history->getMessagesForChat(f->getPersistentId(), 0, 2),
+             history->getUndeliveredMessagesForChat(f->getPersistentId()),
+         }) {
+        QCOMPARE(messages.size(), 2);
+        QCOMPARE(messages[0].recipient, ToxPk{});
+        QCOMPARE(messages[0].recipientName, QString{});
+        QCOMPARE(messages[1].recipient, recipient);
+        QCOMPARE(messages[1].recipientName, "Recipient");
+    }
 }
 
 QTEST_MAIN(TestChatHistory)

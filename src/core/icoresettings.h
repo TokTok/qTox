@@ -5,6 +5,7 @@
 
 #pragma once
 
+#include "src/core/groupid.h"
 #include "util/interface.h"
 
 #include <QList>
@@ -47,6 +48,9 @@ public:
     virtual void setProxyPort(quint16 port) = 0;
 
     virtual QNetworkProxy getProxy() const = 0;
+
+    virtual QList<GroupId> getSavedGroups() const = 0;
+    virtual QByteArray getGroupPassword(const GroupId& id) const = 0;
 
     DECLARE_SIGNAL(enableIPv6Changed, bool enabled);
     DECLARE_SIGNAL(forceTCPChanged, bool enabled);

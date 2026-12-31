@@ -90,6 +90,8 @@ private slots:
     void testLogSettings();
     void testProfileClosedBeforeSave();
     void testRemovedProfileIsNotSaved();
+    void testRemoveGroupSettingsForgetsPassword();
+    void testGroupsAreSaved();
 };
 
 void TestSettings::testAutoSaveGlobal()
@@ -239,6 +241,59 @@ void TestSettings::testRemovedProfileIsNotSaved()
     settings.sync();
 
     QVERIFY(!QFile::exists(tempDir.filePath("alice.ini")));
+}
+
+void TestSettings::testRemoveGroupSettingsForgetsPassword()
+{
+    const QTemporaryDir tempDir;
+    QVERIFY(tempDir.isValid());
+    MockMessageBoxManager messageBoxManager;
+    Settings settings(messageBoxManager, Paths::Portable::Portable);
+    settings.getPaths().setPortablePath(tempDir.path());
+
+    const GroupId groupId{QByteArray(GroupId::size, 'a')};
+    settings.setGroupSaved(groupId, true);
+    settings.setGroupPassword(groupId, "secret");
+    settings.removeGroupSettings(groupId);
+
+    QVERIFY(settings.getSavedGroups().isEmpty());
+    QVERIFY(settings.getGroupPassword(groupId).isEmpty());
+}
+
+void TestSettings::testGroupsAreSaved()
+{
+    const QTemporaryDir tempDir;
+    QVERIFY(tempDir.isValid());
+    MockMessageBoxManager messageBoxManager;
+    Settings settings(messageBoxManager, Paths::Portable::Portable);
+    settings.getPaths().setPortablePath(tempDir.path());
+    settings.setSaveTimerInterval(std::numeric_limits<int>::max());
+    CameraSource cameraSource(settings);
+    const std::unique_ptr<Profile> profile =
+        Profile::createProfile("alice", {}, settings, nullptr, cameraSource, messageBoxManager);
+    QVERIFY(profile != nullptr);
+
+    const GroupId publicGroup{QByteArray(GroupId::size, 'A')};
+    const GroupId privateGroup{QByteArray(GroupId::size, 'B')};
+    const QByteArray password("\xff\0\n", 3);
+    settings.setGroupSaved(publicGroup, true);
+    settings.setGroupName(privateGroup, "my \"name\"");
+    settings.setGroupTopic(publicGroup, "two\nlines");
+    settings.setGroupNickname(privateGroup, "nick");
+    settings.setGroupPassword(publicGroup, password);
+    settings.savePersonal();
+    settings.sync();
+
+    settings.removeGroupSettings(publicGroup);
+    settings.removeGroupSettings(privateGroup);
+    settings.loadPersonal(*profile, false);
+
+    QCOMPARE(settings.getSavedGroups(), QList<GroupId>{publicGroup});
+    QCOMPARE(settings.getGroupName(privateGroup), "my \"name\"");
+    QCOMPARE(settings.getGroupTopic(publicGroup), "two\nlines");
+    QCOMPARE(settings.getGroupNickname(privateGroup), "nick");
+    QCOMPARE(settings.getGroupPassword(publicGroup), password);
+    QCOMPARE(settings.getGroupPassword(privateGroup), QByteArray{});
 }
 
 QTEST_MAIN(TestSettings)

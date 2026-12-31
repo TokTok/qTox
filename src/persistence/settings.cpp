@@ -649,6 +649,21 @@ void Settings::loadPersonal(const Profile& profile, bool newProfile)
         blockList = ps.value("blackList").toString().split('\n');
     });
 
+    inGroup(ps, "Groups", [this, &ps] {
+        inArray(ps, "Group", &groupLst, [this, &ps] {
+            const GroupId id = GroupId::fromString(ps.value("id").toString());
+            if (id.isEmpty()) {
+                return;
+            }
+            GroupProp& group = getOrInsertGroupPropRef(id);
+            group.saved = ps.value("saved").toBool();
+            group.name = ps.value("name").toString();
+            group.topic = ps.value("topic").toString();
+            group.nickname = ps.value("nickname").toString();
+            group.password = QByteArray::fromBase64(ps.value("password").toString().toLatin1());
+        });
+    });
+
     inGroup(ps, "Friends", [this, &ps] {
         inArray(ps, "Friend", &friendLst, [this, &ps] {
             FriendProp fp{ps.value("addr").toString()};
@@ -662,6 +677,7 @@ void Settings::loadPersonal(const Profile& profile, bool newProfile)
             fp.autoAcceptCall =
                 Settings::AutoAcceptCallFlags(QFlag(ps.value("autoAcceptCall", 0).toInt()));
             fp.autoConferenceInvite = ps.value("autoConferenceInvite").toBool();
+            fp.autoGroupInvite = ps.value("autoGroupInvite").toBool();
             fp.circleID = ps.value("circle", -1).toInt();
 
             if (getEnableLogging())
@@ -897,6 +913,7 @@ void Settings::savePersonal(QString profileName, const ToxEncrypt* passkey)
             ps.setValue("autoAcceptDir", frnd.autoAcceptDir);
             ps.setValue("autoAcceptCall", static_cast<int>(frnd.autoAcceptCall));
             ps.setValue("autoConferenceInvite", frnd.autoConferenceInvite);
+            ps.setValue("autoGroupInvite", frnd.autoGroupInvite);
             ps.setValue("circle", frnd.circleID);
 
             if (getEnableLogging())
@@ -934,6 +951,17 @@ void Settings::savePersonal(QString profileName, const ToxEncrypt* passkey)
         ps.setValue("typingNotification", typingNotification);
         ps.setValue("enableLogging", enableLogging);
         ps.setValue("blackList", blockList.join('\n'));
+    });
+
+    inGroup(ps, "Groups", [this, &ps] {
+        inArray(ps, "Group", groupLst, [&ps](const GroupProp& group) {
+            ps.setValue("id", group.id.toString());
+            ps.setValue("saved", group.saved);
+            ps.setValue("name", group.name);
+            ps.setValue("topic", group.topic);
+            ps.setValue("nickname", group.nickname);
+            ps.setValue("password", QString::fromLatin1(group.password.toBase64()));
+        });
     });
 
     inGroup(ps, "Version", [this, &ps] { //
@@ -1546,6 +1574,37 @@ void Settings::setAutoConferenceInvite(const ToxPk& id, bool accept)
     }
 }
 
+bool Settings::getAutoGroupInvite(const ToxPk& id) const
+{
+    const QMutexLocker<QRecursiveMutex> locker{&bigLock};
+
+    auto it = friendLst.find(id.getByteArray());
+    if (it != friendLst.end()) {
+        return it->autoGroupInvite;
+    }
+
+    return false;
+}
+
+void Settings::setAutoGroupInvite(const ToxPk& id, bool accept)
+{
+    bool updated = false;
+    {
+        const QMutexLocker<QRecursiveMutex> locker{&bigLock};
+
+        auto& frnd = getOrInsertFriendPropRef(id);
+
+        if (frnd.autoGroupInvite != accept) {
+            frnd.autoGroupInvite = accept;
+            updated = true;
+        }
+    }
+
+    if (updated) {
+        emit autoGroupInviteChanged(id, accept);
+    }
+}
+
 QString Settings::getContactNote(const ToxPk& id) const
 {
     const QMutexLocker<QRecursiveMutex> locker{&bigLock};
@@ -1895,6 +1954,87 @@ void Settings::setBlockList(const QStringList& blist)
     if (setVal(blockList, blist)) {
         emit blockListChanged(blist);
     }
+}
+
+QList<GroupId> Settings::getSavedGroups() const
+{
+    const QMutexLocker<QRecursiveMutex> locker{&bigLock};
+    QList<GroupId> saved;
+    for (const GroupProp& group : groupLst) {
+        if (group.saved) {
+            saved += group.id;
+        }
+    }
+    return saved;
+}
+
+void Settings::setGroupSaved(const GroupId& id, bool saved)
+{
+    const QMutexLocker<QRecursiveMutex> locker{&bigLock};
+    GroupProp& group = getOrInsertGroupPropRef(id);
+    if (group.saved != saved) {
+        group.saved = saved;
+        requestSave();
+    }
+}
+
+void Settings::removeGroupSettings(const GroupId& id)
+{
+    const QMutexLocker<QRecursiveMutex> locker{&bigLock};
+    groupLst.remove(id);
+    requestSave();
+}
+
+QString Settings::getGroupName(const GroupId& id) const
+{
+    const QMutexLocker<QRecursiveMutex> locker{&bigLock};
+    return groupLst.value(id).name;
+}
+
+void Settings::setGroupName(const GroupId& id, const QString& name)
+{
+    const QMutexLocker<QRecursiveMutex> locker{&bigLock};
+    getOrInsertGroupPropRef(id).name = name;
+    requestSave();
+}
+
+QString Settings::getGroupNickname(const GroupId& id) const
+{
+    const QMutexLocker<QRecursiveMutex> locker{&bigLock};
+    return groupLst.value(id).nickname;
+}
+
+void Settings::setGroupNickname(const GroupId& id, const QString& nickname)
+{
+    const QMutexLocker<QRecursiveMutex> locker{&bigLock};
+    getOrInsertGroupPropRef(id).nickname = nickname;
+    requestSave();
+}
+
+QString Settings::getGroupTopic(const GroupId& id) const
+{
+    const QMutexLocker<QRecursiveMutex> locker{&bigLock};
+    return groupLst.value(id).topic;
+}
+
+void Settings::setGroupTopic(const GroupId& id, const QString& topic)
+{
+    const QMutexLocker<QRecursiveMutex> locker{&bigLock};
+    getOrInsertGroupPropRef(id).topic = topic;
+    requestSave();
+}
+
+QByteArray Settings::getGroupPassword(const GroupId& id) const
+{
+    const QMutexLocker<QRecursiveMutex> locker{&bigLock};
+    return groupLst.value(id).password;
+}
+
+void Settings::setGroupPassword(const GroupId& id, const QByteArray& password)
+{
+    const QMutexLocker<QRecursiveMutex> locker{&bigLock};
+    getOrInsertGroupPropRef(id).password = password;
+    requestSave();
 }
 
 QString Settings::getInDev() const
@@ -2473,6 +2613,14 @@ Settings::FriendProp& Settings::getOrInsertFriendPropRef(const ToxPk& id)
     }
 
     return *friendLst.insert(id.getByteArray(), FriendProp{id.toString()});
+}
+
+Settings::GroupProp& Settings::getOrInsertGroupPropRef(const GroupId& id)
+{
+    // No mutex lock, because callers already locked it.
+    GroupProp& group = groupLst[id];
+    group.id = id;
+    return group;
 }
 
 Settings::CircleProp::CircleProp()

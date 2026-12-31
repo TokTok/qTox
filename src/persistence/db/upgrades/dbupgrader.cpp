@@ -13,12 +13,14 @@
 
 #include <QDebug>
 #include <QString>
+#include <QStringList>
 #include <QTranslator>
 
+#include <array>
 #include <utility>
 
 namespace {
-constexpr int SCHEMA_VERSION = 11;
+constexpr int SCHEMA_VERSION = 16;
 
 std::vector<DbUpgrader::BadEntry> getInvalidPeers(RawDatabase& db)
 {
@@ -245,19 +247,32 @@ bool DbUpgrader::dbSchemaUpgrade(std::shared_ptr<RawDatabase>& db, IMessageBoxMa
         return true;
     }
 
-    using DbSchemaUpgradeFn = bool (*)(RawDatabase&);
-    std::vector<DbSchemaUpgradeFn> upgradeFns = {
-        dbSchema0to1, dbSchema1to2,  dbSchema2to3,           dbSchema3to4,
-        dbSchema4to5, dbSchema5to6,  dbSchema6to7,           dbSchema7to8,
-        dbSchema8to9, dbSchema9to10, DbTo11::dbSchema10to11,
+    struct DbSchemaUpgrade
+    {
+        int newDbVersion;
+        bool (*upgrade)(RawDatabase& db);
     };
+    constexpr auto upgrades = std::to_array<DbSchemaUpgrade>({
+        {1, dbSchema0to1},
+        {2, dbSchema1to2},
+        {3, dbSchema2to3},
+        {4, dbSchema3to4},
+        {5, dbSchema4to5},
+        {6, dbSchema5to6},
+        {7, dbSchema6to7},
+        {8, dbSchema7to8},
+        {9, dbSchema8to9},
+        {10, dbSchema9to10},
+        {11, DbTo11::dbSchema10to11},
+        {16, dbSchema11to16},
+    });
+    static_assert(upgrades.back().newDbVersion == SCHEMA_VERSION);
 
-    assert(databaseSchemaVersion < static_cast<int>(upgradeFns.size()));
-    assert(upgradeFns.size() == SCHEMA_VERSION);
-
-    for (int64_t i = databaseSchemaVersion; i < static_cast<int>(upgradeFns.size()); ++i) {
-        const auto newDbVersion = i + 1;
-        if (!upgradeFns[i](*db)) {
+    for (const auto& [newDbVersion, upgrade] : upgrades) {
+        if (databaseSchemaVersion >= newDbVersion) {
+            continue;
+        }
+        if (!upgrade(*db)) {
             qCritical() << "Failed to upgrade db to schema version" << newDbVersion << " aborting";
             return false;
         }
@@ -302,6 +317,8 @@ bool DbUpgrader::createCurrentSchema(RawDatabase& db)
         // ensure that our blob vector always has the right number of fields. Better to just
         // leave this as NOT NULL for now.
         "message BLOB NOT NULL, "
+        "recipient BLOB, "
+        "recipient_name BLOB, "
         "FOREIGN KEY (id, message_type) REFERENCES history(id, message_type), "
         "FOREIGN KEY (sender_alias) REFERENCES aliases(id)); "
         "CREATE TABLE file_transfers "
@@ -621,6 +638,28 @@ bool DbUpgrader::dbSchema9to10(RawDatabase& db)
             "UPDATE file_transfers SET file_restart_id = ? WHERE LENGTH(file_restart_id) != 32;"),
         QVector<QByteArray>{dummyResumeId});
     upgradeQueries.emplace_back(QStringLiteral("PRAGMA user_version = 10;"));
+    return db.execNow(std::move(upgradeQueries));
+}
+
+bool DbUpgrader::dbSchema11to16(RawDatabase& db)
+{
+    // Databases with version 12 to 15 can have different columns, so check which ones are missing.
+    // Don't write these versions: other programs would skip adding the columns they need.
+    QStringList columns;
+    if (!db.execNow(
+            RawDatabase::Query(QStringLiteral("PRAGMA table_info(text_messages);"),
+                               [&](const QVector<QVariant>& row) { columns += row[1].toString(); }))) {
+        return false;
+    }
+
+    std::vector<RawDatabase::Query> upgradeQueries;
+    for (const auto& column : {QStringLiteral("recipient"), QStringLiteral("recipient_name")}) {
+        if (!columns.contains(column)) {
+            upgradeQueries.emplace_back(
+                QStringLiteral("ALTER TABLE text_messages ADD COLUMN %1 BLOB;").arg(column));
+        }
+    }
+    upgradeQueries.emplace_back(QStringLiteral("PRAGMA user_version = 16;"));
     return db.execNow(std::move(upgradeQueries));
 }
 

@@ -143,7 +143,9 @@ private slots:
     // test8to9 omitted, data corruption correction upgrade with no schema change
     void test9to10();
     // test10to11 handled in dbTo11_test
-    // test suite
+    void test11to16();
+    void testOtherVersions12to15_data();
+    void testOtherVersions12to15();
 
 private:
     std::unique_ptr<QTemporaryFile> testDatabaseFile;
@@ -168,7 +170,7 @@ void TestDbSchema::testCreation()
     const QVector<RawDatabase::Query> queries;
     auto db = RawDatabase::open(testDatabaseFile->fileName(), {}, {});
     QVERIFY(DbUpgrader::createCurrentSchema(*db));
-    DbUtility::verifyDb(db, DbUtility::schema11);
+    DbUtility::verifyDb(db, DbUtility::schema16);
 }
 
 void TestDbSchema::testIsNewDb()
@@ -433,6 +435,72 @@ void TestDbSchema::test9to10()
     QVERIFY(numHealed == 2);
     QVERIFY(numUnchanged == 3);
     verifyDb(db, DbUtility::schema10);
+}
+
+void TestDbSchema::test11to16()
+{
+    auto db = RawDatabase::open(testDatabaseFile->fileName(), {}, {});
+    createSchemaAtVersion(db, DbUtility::schema11);
+    QVERIFY(DbUpgrader::dbSchema11to16(*db));
+    DbUtility::verifyDb(db, DbUtility::schema16);
+}
+
+void TestDbSchema::testOtherVersions12to15_data()
+{
+    QTest::addColumn<int>("version");
+    QTest::addColumn<QStringList>("columns");
+
+    const QStringList recipient{"recipient BLOB", "recipient_name BLOB"};
+    const QStringList other{
+        "msgv3hash BLOB DEFAULT NULL",
+        "ngc_msgid BLOB DEFAULT NULL",
+        "conf_msgid BLOB DEFAULT NULL",
+        "private INTEGER NOT NULL DEFAULT 0",
+    };
+    QTest::newRow("12 with recipients") << 12 << recipient;
+    QTest::newRow("12 without recipients") << 12 << other.mid(0, 1);
+    QTest::newRow("15 without recipients") << 15 << other;
+}
+
+void TestDbSchema::testOtherVersions12to15()
+{
+    QFETCH(const int, version);
+    QFETCH(const QStringList, columns);
+
+    auto db = RawDatabase::open(testDatabaseFile->fileName(), {}, {});
+    createSchemaAtVersion(db, DbUtility::schema11);
+    std::vector<RawDatabase::Query> queries;
+    for (const auto& column : columns) {
+        queries.emplace_back(QStringLiteral("ALTER TABLE text_messages ADD COLUMN %1;").arg(column));
+    }
+    queries.emplace_back(
+        QStringLiteral("INSERT INTO authors (id, public_key) VALUES (1, 'key');"
+                       "INSERT INTO chats (id, uuid) VALUES (1, 'chat');"
+                       "INSERT INTO aliases (id, owner, display_name) VALUES (1, 1, 'name');"
+                       "INSERT INTO history (id, timestamp, chat_id) VALUES (1, 0, 1), (2, 0, 1);"
+                       "INSERT INTO text_messages (id, message_type, sender_alias, message) "
+                       "VALUES (1, 'T', 1, 'old');"));
+    queries.emplace_back(QStringLiteral("PRAGMA user_version = %1;").arg(version));
+    QVERIFY(db->execNow(std::move(queries)));
+
+    MockMessageBoxManager messageBoxManager;
+    QVERIFY(DbUpgrader::dbSchemaUpgrade(db, messageBoxManager));
+    QCOMPARE(messageBoxManager.getErrorsShown(), 0);
+
+    QVERIFY(db->execNow(QStringLiteral(
+        "INSERT INTO text_messages (id, message_type, sender_alias, message, recipient, "
+        "recipient_name) VALUES (2, 'T', 1, 'new', 'key', 'name');")));
+    QStringList messages;
+    QVERIFY(db->execNow(RawDatabase::Query(
+        "SELECT message || ' ' || IFNULL(recipient, '-') FROM text_messages ORDER BY id;",
+        [&](const QVector<QVariant>& row) { messages += row[0].toString(); })));
+    QCOMPARE(messages, QStringList({"old -", "new key"}));
+
+    int64_t newVersion = 0;
+    QVERIFY(db->execNow(RawDatabase::Query("PRAGMA user_version", [&](const QVector<QVariant>& row) {
+        newVersion = row[0].toLongLong();
+    })));
+    QCOMPARE(newVersion, 16);
 }
 
 QTEST_GUILESS_MAIN(TestDbSchema)
