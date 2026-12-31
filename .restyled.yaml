@@ -19,5 +19,32 @@ restylers:
       enabled: false
   # Fix compatibilitry with "black" for "autopep8"
   - autopep8:
+      image: ghcr.io/toktok/restyler-autopep8:v2.3.2
       arguments: ["--max-line-length", "88"]
+  - black:
+      image: ghcr.io/toktok/restyler-black:v26.10.1
+  - clang-format:
+      image: ghcr.io/toktok/restyler-clang-format:v18.1.8
+  - cmake-format:
+      image: ghcr.io/toktok/restyler-cmake-format:0.6.13-1
+  - isort:
+      image: ghcr.io/toktok/restyler-isort:v9.0.2
+  - nixfmt:
+      image: ghcr.io/toktok/restyler-nixfmt:v0.6.0
+  - prettier:
+      image: ghcr.io/toktok/restyler-prettier:v3.9.10-6
+  - prettier-json:
+      image: ghcr.io/toktok/restyler-prettier:v3.9.10-6
+  - prettier-markdown:
+      image: ghcr.io/toktok/restyler-prettier:v3.9.10-6
+  - prettier-yaml:
+      image: ghcr.io/toktok/restyler-prettier:v3.9.10-6
+  - shellcheck:
+      image: ghcr.io/toktok/restyler-shellcheck:v0.11.0
+  - shellharden:
+      image: ghcr.io/toktok/restyler-shellharden:v4.3.2
+  - shfmt:
+      image: ghcr.io/toktok/restyler-shfmt:v3.14.1
+  - whitespace:
+      image: ghcr.io/toktok/restyler-whitespace:v0.2.0.5
   - "*"
