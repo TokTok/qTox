@@ -12,6 +12,7 @@
 #include <QString>
 
 #include <cstdint>
+#include <optional>
 
 class ToxId
 {
@@ -40,6 +41,7 @@ public:
 
     static bool isValidToxId(const QString& id);
     static bool isToxId(const QString& id);
+    static std::optional<ToxPk> publicKeyFrom(const QString& id);
     const uint8_t* getBytes() const;
     ToxPk getPublicKey() const;
     QString getNoSpamString() const;

@@ -348,11 +348,6 @@ kio povas kaŭzi problemojn kun videovokoj.</translation>
         <translation type="unfinished">Ne eblis aldoni amikon</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Nevalida Tox ID-formato</translation>
-    </message>
-    <message>
         <source>Add Friends</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Aldoni amikojn</translation>
@@ -375,9 +370,12 @@ kio povas kaŭzi problemojn kun videovokoj.</translation>
         <translation>Malakcepti</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Entajpu la Tox ID de via amiko</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID aŭ publika ŝlosilo, 76 aŭ 64 deksesumaj signoj</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Entajpu la Tox ID aŭ publikan ŝlosilon de via amiko</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -394,6 +392,10 @@ kio povas kaŭzi problemojn kun videovokoj.</translation>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Vi ne povas aldoni vin kiel amikon!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Tiu amiko jam estis aldonita</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -422,9 +424,22 @@ kio povas kaŭzi problemojn kun videovokoj.</translation>
         <translation type="unfinished">Ni ne trovis kontaktojn por importi en ĉi tiu dosiero!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID aŭ publika ŝlosilo</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 aŭ 64 deksesumaj signoj</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Valida nur kiel publika ŝlosilo</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Nevalida formato de Tox ID aŭ publika ŝlosilo</translation>
     </message>
     <message>
         <source>Message</source>
@@ -441,6 +456,10 @@ kio povas kaŭzi problemojn kun videovokoj.</translation>
         <source>Send friend requests</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Sendi amikpetojn</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Aldoni amikon sen peto</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -465,21 +484,10 @@ kio povas kaŭzi problemojn kun videovokoj.</translation>
         <translation type="unfinished">Importi kontaktojn</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, 76 deksesumaj signoj</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 ne estas valida Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 deksesumaj signoj</translation>
     </message>
     <message>
         <source>Add friend</source>

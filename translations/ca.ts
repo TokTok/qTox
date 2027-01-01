@@ -369,11 +369,6 @@ cosa que pot provocar problemes amb les trucades de vídeo.</translation>
         <translation type="unfinished">No s&apos;ha pogut afegir l&apos;amic</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Format de Tox ID no vàlid</translation>
-    </message>
-    <message>
         <source>Add Friends</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Afegeix amics</translation>
@@ -399,9 +394,12 @@ cosa que pot provocar problemes amb les trucades de vídeo.</translation>
         <translation type="unfinished">Rebutja</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Escriviu el Tox ID del vostre amic</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID o clau pública, 76 o 64 caràcters hexadecimals</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Escriviu el Tox ID o la clau pública del vostre amic</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -418,6 +416,10 @@ cosa que pot provocar problemes amb les trucades de vídeo.</translation>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">No us podeu afegir a vós mateix com a amic!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">L&apos;amic ja està afegit</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -446,10 +448,22 @@ cosa que pot provocar problemes amb les trucades de vídeo.</translation>
         <translation type="unfinished">No hem trobat cap contacte per importar en aquest fitxer!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID o clau pública</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 o 64 caràcters hexadecimals</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Només és vàlid com a clau pública</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Format de Tox ID o de clau pública no vàlid</translation>
     </message>
     <message>
         <source>Message</source>
@@ -467,6 +481,10 @@ cosa que pot provocar problemes amb les trucades de vídeo.</translation>
         <source>Send friend requests</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Envia sol·licituds d&apos;amistat</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Afegeix un amic sense sol·licitud</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -493,21 +511,10 @@ cosa que pot provocar problemes amb les trucades de vídeo.</translation>
         <translation type="unfinished">Importa contactes</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, 76 caràcters hexadecimals</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 no és un Tox ID vàlid</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 caràcters hexadecimals</translation>
     </message>
     <message>
         <source>Add friend</source>

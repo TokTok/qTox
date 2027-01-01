@@ -356,11 +356,6 @@ sem getur leitt til vandræða með myndsímtöl.</translation>
         <translation>Bæta við vinum</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Ógilt snið Tox ID</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Senda vinabeiðni</translation>
@@ -386,9 +381,12 @@ sem getur leitt til vandræða með myndsímtöl.</translation>
         <translation type="unfinished">Gat ekki bætt við vini</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Sláðu inn Tox ID vinar þíns</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID eða dreifilykill, 76 eða 64 sextándastafir</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Sláðu inn Tox ID eða dreifilykil vinar þíns</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -405,6 +403,10 @@ sem getur leitt til vandræða með myndsímtöl.</translation>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Þú getur ekki bætt sjálfum þér við sem vini!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Vininum hefur þegar verið bætt við</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -433,10 +435,22 @@ sem getur leitt til vandræða með myndsímtöl.</translation>
         <translation type="unfinished">Við fundum enga tengiliði til að flytja inn í þessari skrá!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID eða dreifilykill</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 eða 64 sextándastafir</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Aðeins gilt sem dreifilykill</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Ógilt snið Tox ID eða dreifilykils</translation>
     </message>
     <message>
         <source>Message</source>
@@ -454,6 +468,10 @@ sem getur leitt til vandræða með myndsímtöl.</translation>
         <source>Send friend requests</source>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Senda vinabeiðnir</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Bæta við vini án beiðni</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -479,21 +497,10 @@ sem getur leitt til vandræða með myndsímtöl.</translation>
         <translation type="unfinished">Flytja inn tengiliði</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, 76 sextándastafir</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 er ekki gilt Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 sextándastafir</translation>
     </message>
     <message>
         <source>Add friend</source>

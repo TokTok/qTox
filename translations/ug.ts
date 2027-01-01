@@ -326,10 +326,6 @@ which may lead to problems with video calls.</source>
         <translation>دوست قوشۇش</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>ئۈنۈمسىز Tox ID فورماتى</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translation>دوستلۇق ئىلتىماسى ئەۋەتىش</translation>
     </message>
@@ -350,8 +346,12 @@ which may lead to problems with video calls.</source>
         <translation>دوست قوشۇلمىدى</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>دوستىڭىزنىڭ Tox ID سىنى كىرگۈزۈڭ</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID ياكى ئاممىۋى ئاچقۇچ، 76 ياكى 64 ئون ئالتىلىك ھەرپ</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">دوستىڭىزنىڭ Tox ID سى ياكى ئاممىۋى ئاچقۇچىنى كىرگۈزۈڭ</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -365,6 +365,10 @@ which may lead to problems with video calls.</source>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>ئۆزىڭىزنى دوستقا قوشالمايسىز!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">بۇ دوست ئاللىقاچان قوشۇلغان</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -388,9 +392,22 @@ which may lead to problems with video calls.</source>
         <translation>بۇ ھۆججەتتىن دوستلار ئۇچۇرى تېپىلمىدى!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox كىملىگى</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox كىملىگى ياكى ئاممىۋى ئاچقۇچ</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 ياكى 64 ئون ئالتىلىك ھەرپ</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">پەقەت ئاممىۋى ئاچقۇچ سۈپىتىدە ئۈنۈملۈك</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">ئۈنۈمسىز Tox ID ياكى ئاممىۋى ئاچقۇچ فورماتى</translation>
     </message>
     <message>
         <source>Message</source>
@@ -405,6 +422,10 @@ which may lead to problems with video calls.</source>
     <message>
         <source>Send friend requests</source>
         <translation>دوست قوشۇش ئىلتىماسى ئەۋەتىش</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">ئىلتىماسسىز دوست قوشۇش</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -427,21 +448,10 @@ which may lead to problems with video calls.</source>
         <translation>ئالاقىداشلار كىرگۈزۈش</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID، 76 ئون ئالتىلىك ھەرپ</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">%1 ئىناۋەتلىك Tox ID ئەمەس</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 ئون ئالتىلىك ھەرپ</translation>
     </message>
     <message>
         <source>Add friend</source>

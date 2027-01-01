@@ -307,10 +307,6 @@ có thể dẫn đến sự cố với cuộc gọi video.</translation>
         <translation>Thêm bạn</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Định dạng Tox ID không hợp lệ</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translation>Gửi lời mời kết bạn</translation>
     </message>
@@ -331,8 +327,12 @@ có thể dẫn đến sự cố với cuộc gọi video.</translation>
         <translation>Không thể thêm bạn</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Nhập Tox ID của bạn bè của bạn</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID hoặc khóa công khai, 76 hoặc 64 ký tự thập lục phân (HEX)</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Nhập Tox ID hoặc khóa công khai của bạn bè của bạn</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -346,6 +346,10 @@ có thể dẫn đến sự cố với cuộc gọi video.</translation>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>Bạn không thể thêm chính mình!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Bạn bè đã được thêm rồi</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -369,9 +373,22 @@ có thể dẫn đến sự cố với cuộc gọi video.</translation>
         <translation>Không tìm thấy liên hệ nào để nhập trong tệp này!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID hoặc khóa công khai</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 hoặc 64 ký tự thập lục phân (HEX)</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Chỉ hợp lệ dưới dạng khóa công khai</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Định dạng Tox ID hoặc khóa công khai không hợp lệ</translation>
     </message>
     <message>
         <source>Message</source>
@@ -386,6 +403,10 @@ có thể dẫn đến sự cố với cuộc gọi video.</translation>
     <message>
         <source>Send friend requests</source>
         <translation>Gửi lời mời kết bạn</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Thêm bạn không cần lời mời</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -407,18 +428,9 @@ có thể dẫn đến sự cố với cuộc gọi video.</translation>
         <translation>Nhập liên hệ</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translation>Tox ID, 76 ký tự thập lục phân (HEX)</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translation>%1 không phải là Tox ID hợp lệ</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translation>76 ký tự thập lục phân (HEX)</translation>
     </message>
     <message>
         <source>Add friend</source>

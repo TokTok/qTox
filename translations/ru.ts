@@ -327,12 +327,12 @@ which may lead to problems with video calls.</source>
         <translation>Невозможно добавить друга</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Неправильный формат Tox ID</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID или открытый ключ, 76 или 64 шестнадцатеричных символа</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Введите Tox ID вашего друга</translation>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Введите Tox ID или открытый ключ вашего друга</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -346,6 +346,10 @@ which may lead to problems with video calls.</source>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>Вы не можете добавить самого себя в друзья!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Друг уже добавлен</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -369,9 +373,22 @@ which may lead to problems with video calls.</source>
         <translation>Не удалось найти в этом файле какие-либо контакты для импортирования!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID или открытый ключ</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 или 64 шестнадцатеричных символа</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Подходит только как открытый ключ</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Неправильный формат Tox ID или открытого ключа</translation>
     </message>
     <message>
         <source>Message</source>
@@ -386,6 +403,10 @@ which may lead to problems with video calls.</source>
     <message>
         <source>Send friend requests</source>
         <translation>Отправить запросы на добавление в друзья</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Добавить друга без запроса</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -409,18 +430,9 @@ which may lead to problems with video calls.</source>
         <translation>Импортирование контактов</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translation>Tox ID, 76 шестнадцатеричных символов</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translation>%1 — неверный Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translation>76 шестнадцатеричных символов</translation>
     </message>
     <message>
         <source>Add friend</source>

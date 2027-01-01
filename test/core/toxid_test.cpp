@@ -27,6 +27,7 @@ private slots:
     void clearTest();
     void copyTest();
     void validationTest();
+    void publicKeyFromTest();
 };
 
 void TestToxId::toStringTest()
@@ -71,6 +72,16 @@ void TestToxId::validationTest()
     QVERIFY(ToxId(testToxId).isValid());
     QVERIFY(ToxId(newNoSpam).isValid());
     QVERIFY(!ToxId(corrupted).isValid());
+}
+
+void TestToxId::publicKeyFromTest()
+{
+    const ToxPk testPk = ToxId(testToxId).getPublicKey();
+    QVERIFY(ToxId::publicKeyFrom(testToxId) == testPk);
+    QVERIFY(ToxId::publicKeyFrom(testToxId.left(ToxPk::numHexChars)) == testPk);
+    QVERIFY(!ToxId::publicKeyFrom(corrupted));
+    QVERIFY(!ToxId::publicKeyFrom(testToxId.left(ToxPk::numHexChars + 6)));
+    QVERIFY(!ToxId::publicKeyFrom(QString()));
 }
 
 QTEST_GUILESS_MAIN(TestToxId)

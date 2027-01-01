@@ -212,6 +212,22 @@ bool ToxId::isToxId(const QString& id)
 }
 
 /**
+ * @brief Gets the Public Key from a Tox ID or a Public Key.
+ * @param id Tox ID or Public Key string.
+ * @return The Public Key, or nothing if id is neither or its checksum is wrong.
+ */
+std::optional<ToxPk> ToxId::publicKeyFrom(const QString& id)
+{
+    if (id.length() == ToxPk::numHexChars && id.contains(ToxPk::ToxPkRegEx)) {
+        return ToxPk(id);
+    }
+    if (isValidToxId(id)) {
+        return ToxId(id).getPublicKey();
+    }
+    return std::nullopt;
+}
+
+/**
  * @brief Check it it's a valid Tox ID by verifying the checksum
  * @return True if it is a valid Tox ID, false otherwise.
  */

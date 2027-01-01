@@ -306,10 +306,6 @@ which may lead to problems with video calls.</source>
         <translation>நண்பர்களைச் சேர்க்கவும்</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>தவறான Tox ID வடிவம்</translation>
-    </message>
-    <message>
         <source>Send friend request</source>
         <translation>தோழராக்க வேண்டுகோளை அனுப்புக</translation>
     </message>
@@ -330,8 +326,12 @@ which may lead to problems with video calls.</source>
         <translation>தோழரைச் சேர்க்க இயலவில்லை</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>தங்கள் தோழரின் Tox அடையாளச்சரத்தை உள்ளிடுக</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID அல்லது பொது திறவுகோல், 76 அல்லது 64 எக்சாடெசிமல் எழுத்துக்கள்</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">தங்கள் தோழரின் Tox ID அல்லது பொது திறவுகோலை உள்ளிடுக</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -345,6 +345,10 @@ which may lead to problems with video calls.</source>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>உங்களை ஒரு நண்பராக சேர்க்க முடியாது!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">நண்பர் ஏற்கனவே சேர்க்கப்பட்டுள்ளது</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -368,9 +372,22 @@ which may lead to problems with video calls.</source>
         <translation>இந்த கோப்பில் இறக்குமதி செய்ய எந்த தொடர்புகளையும் எங்களால் கண்டுபிடிக்க முடியவில்லை!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID அல்லது பொது திறவுகோல்</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 அல்லது 64 எக்சாடெசிமல் எழுத்துக்கள்</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">பொது திறவுகோலாக மட்டும் செல்லும்</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">தவறான Tox ID அல்லது பொது திறவுகோல் வடிவம்</translation>
     </message>
     <message>
         <source>Message</source>
@@ -385,6 +402,10 @@ which may lead to problems with video calls.</source>
     <message>
         <source>Send friend requests</source>
         <translation>நண்பர் கோரிக்கைகளை அனுப்புங்கள்</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">வேண்டுகோள் இன்றி நண்பரைச் சேர்க்கவும்</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -407,18 +428,9 @@ which may lead to problems with video calls.</source>
         <translation>தொடர்புகளை இறக்குமதி செய்யுங்கள்</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translation>Tox ID, 76 எக்சாடெசிமல் எழுத்துக்கள்</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translation>%1 சரியான Tox ID அல்ல</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translation>76 எக்சாடெசிமல் எழுத்துக்கள்</translation>
     </message>
     <message>
         <source>Add friend</source>

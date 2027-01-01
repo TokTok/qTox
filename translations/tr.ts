@@ -309,10 +309,6 @@ bu da video görüşmelerinde sorunlara yol açabilir.</translation>
         <translation>Arkadaş eklenemedi</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Geçersiz Tox Kimliği biçimi</translation>
-    </message>
-    <message>
         <source>Add Friends</source>
         <translation>Arkadaş ekle</translation>
     </message>
@@ -333,8 +329,12 @@ bu da video görüşmelerinde sorunlara yol açabilir.</translation>
         <translation>Reddet</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Arkadaşınızın Tox Kimliğini yazın</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox Kimliği veya açık anahtar, 76 veya 64 onaltılık karakter</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Arkadaşınızın Tox Kimliğini veya açık anahtarını yazın</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -348,6 +348,10 @@ bu da video görüşmelerinde sorunlara yol açabilir.</translation>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>Kendinizi arkadaş olarak ekleyemezsiniz!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Bu arkadaş zaten eklenmiş</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -371,9 +375,22 @@ bu da video görüşmelerinde sorunlara yol açabilir.</translation>
         <translation>Dosyada içe aktarılacak kişi bulunamadı!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox Kimliği</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox Kimliği veya açık anahtar</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 veya 64 onaltılık karakter</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Yalnızca açık anahtar olarak geçerli</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Geçersiz Tox Kimliği veya açık anahtar biçimi</translation>
     </message>
     <message>
         <source>Message</source>
@@ -388,6 +405,10 @@ bu da video görüşmelerinde sorunlara yol açabilir.</translation>
     <message>
         <source>Send friend requests</source>
         <translation>Arkadaşlık istekleri gönder</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">İstek göndermeden arkadaş ekle</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -409,18 +430,9 @@ bu da video görüşmelerinde sorunlara yol açabilir.</translation>
         <translation>Kişileri içe aktar</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translation>Tox Kimliği, 76 onaltılık karakter</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translation>%1 geçersiz bir Tox Kimliği</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translation>76 onaltılık karakter</translation>
     </message>
     <message>
         <source>Add friend</source>

@@ -306,10 +306,6 @@ which may lead to problems with video calls.</source>
         <translation>友達を追加できませんでした</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Tox ID の形式が無効です</translation>
-    </message>
-    <message>
         <source>Add Friends</source>
         <translation>友達を追加</translation>
     </message>
@@ -330,8 +326,12 @@ which may lead to problems with video calls.</source>
         <translation>拒否</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>友達の Tox ID を入力してください</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID または公開鍵 (16 進数 76 または 64 文字)</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">友達の Tox ID または公開鍵を入力してください</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -345,6 +345,10 @@ which may lead to problems with video calls.</source>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>自分自身を友達として追加することはできません！</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">この友達はすでに追加されています</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -368,9 +372,22 @@ which may lead to problems with video calls.</source>
         <translation>このファイルからインポートできる連絡先が見つかりませんでした！</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox ID</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox ID または公開鍵</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">16 進数 76 または 64 文字</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">公開鍵としてのみ有効</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Tox ID または公開鍵の形式が無効です</translation>
     </message>
     <message>
         <source>Message</source>
@@ -385,6 +402,10 @@ which may lead to problems with video calls.</source>
     <message>
         <source>Send friend requests</source>
         <translation>友達リクエストを送信</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">リクエストなしで友達を追加</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -406,18 +427,9 @@ which may lead to problems with video calls.</source>
         <translation>連絡先をインポート</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translation>Tox ID (16 進数 76 文字)</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translation>%1 は無効な Tox ID です</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translation>16 進数 76 文字</translation>
     </message>
     <message>
         <source>Add friend</source>

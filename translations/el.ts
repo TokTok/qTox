@@ -325,16 +325,30 @@ which may lead to problems with video calls.</source>
         <translation>Αδυναμία προσθήκης φίλου/ης</translation>
     </message>
     <message>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox Ταυτότητα (ID) ή δημόσιο κλειδί</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 ή 64 δεκαεξαδικοί χαρακτήρες</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Έγκυρο μόνο ως δημόσιο κλειδί</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Μη έγκυρη μορφή Tox Ταυτότητας (ID) ή δημόσιου κλειδιού</translation>
+    </message>
+    <message>
         <source>Add Friends</source>
         <translation>Προσθέστε Φίλους</translation>
     </message>
     <message>
         <source>Send friend request</source>
         <translation>Στείλτε αίτημα φιλίας</translation>
-    </message>
-    <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Μη έγκυρη μορφή Tox Ταυτότητας (ID)</translation>
     </message>
     <message>
         <source>Friend requests</source>
@@ -349,8 +363,12 @@ which may lead to problems with video calls.</source>
         <translation>Απόρριψη</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Πληκτρολογήστε την Tox Ταυτότητα (ID) του φίλου σας</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox ID ή δημόσιο κλειδί, 76 ή 64 δεκαεξαδικοί χαρακτήρες</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Πληκτρολογήστε την Tox Ταυτότητα (ID) ή το δημόσιο κλειδί του φίλου σας</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -364,6 +382,10 @@ which may lead to problems with video calls.</source>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>Δεν μπορείτε να προσθέσετε τον εαυτό σας ως φίλο!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">Ο/η φίλος/η έχει ήδη προστεθεί</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -387,11 +409,6 @@ which may lead to problems with video calls.</source>
         <translation>Δεν βρέθηκαν επαφές προς εισαγωγή σε αυτό το αρχείο!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox Ταυτότητα (ID)</translation>
-    </message>
-    <message>
         <source>Message</source>
         <extracomment>The message you send in friend requests</extracomment>
         <translation>Μήνυμα</translation>
@@ -404,6 +421,10 @@ which may lead to problems with video calls.</source>
     <message>
         <source>Send friend requests</source>
         <translation>Αποστολή αιτημάτων φιλίας</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Προσθήκη φίλου χωρίς αίτημα</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -426,21 +447,10 @@ which may lead to problems with video calls.</source>
         <translation>Εισαγωγή επαφών</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">Tox ID, 76 δεκαεξαδικοί χαρακτήρες</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation type="unfinished">Το %1 δεν είναι έγκυρο Tox ID</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation type="unfinished">76 δεκαεξαδικοί χαρακτήρες</translation>
     </message>
     <message>
         <source>Add friend</source>

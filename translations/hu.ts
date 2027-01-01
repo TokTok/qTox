@@ -327,10 +327,6 @@ ami problémákat okozhat a videohívásokkal kapcsolatban.</translation>
         <translation>Nem sikerült hozzáadni a partnert</translation>
     </message>
     <message>
-        <source>Invalid Tox ID format</source>
-        <translation>Érvénytelen Tox-azonosító formátum</translation>
-    </message>
-    <message>
         <source>Friend requests</source>
         <translation>Partnerkérelmek</translation>
     </message>
@@ -343,8 +339,12 @@ ami problémákat okozhat a videohívásokkal kapcsolatban.</translation>
         <translation>Elutasítás</translation>
     </message>
     <message>
-        <source>Type in your friend&apos;s Tox ID</source>
-        <translation>Írja be a partnere Tox-azonosítóját</translation>
+        <source>Tox ID or Tox Public Key, 76 or 64 hexadecimal characters</source>
+        <translation type="unfinished">Tox-azonosító vagy publikus kulcs, 76 vagy 64 hexadecimális karakter</translation>
+    </message>
+    <message>
+        <source>Type in your friend&apos;s Tox ID or Tox Public Key</source>
+        <translation type="unfinished">Írja be a partnere Tox-azonosítóját vagy publikus kulcsát</translation>
     </message>
     <message>
         <source>Friend request message</source>
@@ -358,6 +358,10 @@ ami problémákat okozhat a videohívásokkal kapcsolatban.</translation>
         <source>You can&apos;t add yourself as a friend!</source>
         <extracomment>When trying to add your own Tox ID as friend</extracomment>
         <translation>Nem adhatja hozzá saját magát partnerként!</translation>
+    </message>
+    <message>
+        <source>Friend is already added</source>
+        <translation type="unfinished">A partner már hozzá van adva</translation>
     </message>
     <message>
         <source>Open contact list</source>
@@ -381,9 +385,22 @@ ami problémákat okozhat a videohívásokkal kapcsolatban.</translation>
         <translation>Nem található importálható partner ebben a fájlban!</translation>
     </message>
     <message>
-        <source>Tox ID</source>
-        <extracomment>Tox ID of the person you&apos;re sending a friend request to</extracomment>
-        <translation>Tox-azonosító</translation>
+        <source>Tox ID or Tox Public Key</source>
+        <extracomment>Tox ID or Tox Public Key of the person you&apos;re adding as a friend</extracomment>
+        <translation type="unfinished">Tox-azonosító vagy publikus kulcs</translation>
+    </message>
+    <message>
+        <source>76 or 64 hexadecimal characters</source>
+        <extracomment>Tox ID and Tox Public Key format description</extracomment>
+        <translation type="unfinished">76 vagy 64 hexadecimális karakter</translation>
+    </message>
+    <message>
+        <source>Valid Tox Public Key format only</source>
+        <translation type="unfinished">Csak publikus kulcsként érvényes</translation>
+    </message>
+    <message>
+        <source>Invalid Tox ID or Tox Public Key format</source>
+        <translation type="unfinished">Érvénytelen Tox-azonosító vagy publikus kulcs formátum</translation>
     </message>
     <message>
         <source>Message</source>
@@ -398,6 +415,10 @@ ami problémákat okozhat a videohívásokkal kapcsolatban.</translation>
     <message>
         <source>Send friend requests</source>
         <translation>Partnerkérelmek küldése</translation>
+    </message>
+    <message>
+        <source>Add friend without request</source>
+        <translation type="unfinished">Partner hozzáadása kérelem nélkül</translation>
     </message>
     <message>
         <source>%1 here! Tox me maybe?</source>
@@ -419,21 +440,10 @@ ami problémákat okozhat a videohívásokkal kapcsolatban.</translation>
         <translation>Partnerek importálása</translation>
     </message>
     <message>
-        <source>Tox ID, 76 hexadecimal characters</source>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation>Tox-azonosító, 76 hexadecimális karakter</translation>
-    </message>
-    <message>
         <source>%1 is not a valid Tox ID</source>
         <comment>Tox address error</comment>
         <translatorcomment>Automated translation.</translatorcomment>
         <translation>%1 nem érvényes Tox-azonosító</translation>
-    </message>
-    <message>
-        <source>76 hexadecimal characters</source>
-        <extracomment>Tox ID format description</extracomment>
-        <translatorcomment>Automated translation.</translatorcomment>
-        <translation>76 hexadecimális karakter</translation>
     </message>
     <message>
         <source>Add friend</source>
