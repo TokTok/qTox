@@ -7,13 +7,18 @@
 
 #include "mock/mockbootstraplistgenerator.h"
 #include "mock/mockcoresettings.h"
+#include "src/core/corefile.h"
 #include "src/core/icoresettings.h"
 #include "src/model/ibootstraplistgenerator.h"
 
+#include <QFileInfo>
 #include <QSignalSpy>
+#include <QTemporaryDir>
+#include <QTemporaryFile>
 #include <QtGlobal>
 #include <QtTest/QtTest>
 
+#include <atomic>
 #include <memory>
 
 Q_DECLARE_METATYPE(QList<DhtServer>)
@@ -40,6 +45,7 @@ private slots:
     void change_name();
     void change_status_message();
     void change_status();
+    void receive_file();
 
 private:
     /* Test Variables */
@@ -242,6 +248,40 @@ void TestCore::change_status()
     // unchanged status, so QTRY_VERIFY_WITH_TIMEOUT would return immediately.
     QTest::qSleep(connected_message_wait);
     QVERIFY(bobStatusChangeReceived.count() == 1);
+}
+
+void TestCore::receive_file()
+{
+    const QByteArray contents{100000, 'x'};
+    QTemporaryFile sent;
+    QVERIFY(sent.open());
+    sent.write(contents);
+    sent.close();
+
+    const QTemporaryDir bobsFiles;
+    QString path = bobsFiles.filePath("received");
+    CoreFile* const bobsTransfers = bob->getCoreFile();
+    connect(bobsTransfers, &CoreFile::fileReceiveRequested, this, [&](const ToxFile& file) {
+        bobsTransfers->acceptFileRecvRequest(file.friendId, file.fileNum, path);
+    });
+    // The size on the disk at the end of the transfer.
+    std::atomic<qint64> saved{-1};
+    connect(
+        bobsTransfers, &CoreFile::fileTransferFinished, this,
+        [&saved](const ToxFile& file) { saved = QFileInfo{file.filePath}.size(); },
+        Qt::DirectConnection);
+
+    alice->getCoreFile()->sendFile(0, "file", sent.fileName(), contents.size());
+    QTRY_COMPARE_WITH_TIMEOUT(saved.load(), contents.size(), bootstrap_timeout);
+
+#ifdef Q_OS_LINUX
+    // Try again with a full disk.
+    path = QStringLiteral("/dev/full");
+    const QSignalSpy cancelled(bobsTransfers, &CoreFile::fileTransferCancelled);
+    alice->getCoreFile()->sendFile(0, "file", sent.fileName(), contents.size());
+    QTRY_COMPARE_WITH_TIMEOUT(cancelled.count(), 1, bootstrap_timeout);
+#endif
+    disconnect(bobsTransfers, nullptr, this, nullptr);
 }
 
 QTEST_GUILESS_MAIN(TestCore)
