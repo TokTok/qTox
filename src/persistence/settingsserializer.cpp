@@ -547,11 +547,7 @@ void SettingsSerializer::removeGroup(int group_)
 void SettingsSerializer::writePackedVariant(QDataStream& stream, const QVariant& v)
 {
     assert(v.canConvert(QMetaType(QMetaType::QString)));
-    const QString str = v.toString();
-    if (str == "true")
-        writeStream(stream, QString("1"));
-    else if (str == "false")
-        writeStream(stream, QString("0"));
-    else
-        writeStream(stream, str.toUtf8());
+    const bool isBool = v.typeId() == QMetaType::Bool;
+    const QString str = isBool ? QString::number(v.toInt()) : v.toString();
+    writeStream(stream, str);
 }

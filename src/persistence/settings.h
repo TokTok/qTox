@@ -457,6 +457,9 @@ public:
     bool getAutoConferenceInvite(const ToxPk& id) const override;
     void setAutoConferenceInvite(const ToxPk& id, bool accept) override;
 
+    bool getAutoGroupInvite(const ToxPk& id) const override;
+    void setAutoGroupInvite(const ToxPk& id, bool accept) override;
+
     // ChatView
     const QFont& getChatMessageFont() const;
     void setChatMessageFont(const QFont& font);
@@ -490,6 +493,19 @@ public:
     bool getShowConferenceJoinLeaveMessages() const override;
     void setShowConferenceJoinLeaveMessages(bool newValue) override;
     SIGNAL_IMPL(Settings, showConferenceJoinLeaveMessagesChanged, bool show)
+
+    // Groups
+    QList<GroupId> getSavedGroups() const override;
+    void setGroupSaved(const GroupId& id, bool saved);
+    void removeGroupSettings(const GroupId& id);
+    QString getGroupName(const GroupId& id) const;
+    void setGroupName(const GroupId& id, const QString& name);
+    QString getGroupNickname(const GroupId& id) const;
+    void setGroupNickname(const GroupId& id, const QString& nickname);
+    QString getGroupTopic(const GroupId& id) const;
+    void setGroupTopic(const GroupId& id, const QString& topic);
+    QByteArray getGroupPassword(const GroupId& id) const override;
+    void setGroupPassword(const GroupId& id, const QByteArray& password);
 
     // State
     QByteArray getWindowGeometry() const;
@@ -527,6 +543,7 @@ public:
     SIGNAL_IMPL(Settings, autoAcceptCallChanged, const ToxPk& id,
                 IFriendSettings::AutoAcceptCallFlags accept)
     SIGNAL_IMPL(Settings, autoConferenceInviteChanged, const ToxPk& id, bool accept)
+    SIGNAL_IMPL(Settings, autoGroupInviteChanged, const ToxPk& id, bool accept)
     SIGNAL_IMPL(Settings, autoAcceptDirChanged, const ToxPk& id, const QString& dir)
     SIGNAL_IMPL(Settings, contactNoteChanged, const ToxPk& id, const QString& note)
 
@@ -602,6 +619,8 @@ public:
 private:
     struct FriendProp;
     FriendProp& getOrInsertFriendPropRef(const ToxPk& id);
+    struct GroupProp;
+    GroupProp& getOrInsertGroupPropRef(const GroupId& id);
     static ICoreSettings::ProxyType fixInvalidProxyType(ICoreSettings::ProxyType proxyType);
     static ToxcoreLogLevel fixInvalidToxcoreLogLevel(int level);
 
@@ -738,6 +757,7 @@ private:
         QDateTime activity = QDateTime();
         AutoAcceptCallFlags autoAcceptCall;
         bool autoConferenceInvite = false;
+        bool autoGroupInvite = false;
     };
 
     struct CircleProp
@@ -747,7 +767,19 @@ private:
         bool expanded;
     };
 
+    struct GroupProp
+    {
+        GroupId id;
+        bool saved = false; // whether to join it by ID if toxcore lost it
+        QString name;
+        QString topic;
+        QString nickname;
+        QByteArray password;
+    };
+
     QHash<QByteArray, FriendProp> friendLst;
+
+    QHash<GroupId, GroupProp> groupLst;
 
     QVector<CircleProp> circleLst;
 

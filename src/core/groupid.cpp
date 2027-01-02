@@ -5,6 +5,7 @@
 #include "groupid.h"
 
 #include <QByteArray>
+#include <QRegularExpression>
 #include <QString>
 
 #include <cassert>
@@ -58,4 +59,11 @@ int GroupId::getSize() const
 std::unique_ptr<ChatId> GroupId::clone() const
 {
     return std::make_unique<GroupId>(*this);
+}
+
+GroupId GroupId::fromString(const QString& id)
+{
+    // fromHex skips characters that aren't hex.
+    static const QRegularExpression regex{QStringLiteral("^[A-Fa-f0-9]{%1}$").arg(size * 2)};
+    return regex.match(id).hasMatch() ? GroupId{QByteArray::fromHex(id.toLatin1())} : GroupId{};
 }

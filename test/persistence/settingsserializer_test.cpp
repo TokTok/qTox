@@ -154,6 +154,7 @@ private slots:
 
     // Verify that isSerializedFormat correctly distinguishes binary from INI.
     void testIsSerializedFormat();
+    void testTextIsNotBool();
 };
 
 void TestSettingsSerializer::testLoadValid()
@@ -249,6 +250,33 @@ void TestSettingsSerializer::testIsSerializedFormat()
     f.write("[General]\ncount=1\n");
     f.close();
     QVERIFY(!SettingsSerializer::isSerializedFormat(iniPath));
+}
+
+/**
+ * @brief Somebody can be called "true".
+ */
+void TestSettingsSerializer::testTextIsNotBool()
+{
+    const QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString path = dir.filePath("settings.ini");
+
+    SettingsSerializer saved(path);
+    saved.beginGroup("Group");
+    saved.setValue("name", "true");
+    saved.setValue("topic", "false");
+    saved.setValue("yes", true);
+    saved.setValue("no", false);
+    saved.endGroup();
+    saved.save();
+
+    SettingsSerializer loaded(path);
+    loaded.load();
+    loaded.beginGroup("Group");
+    QCOMPARE(loaded.value("name").toString(), "true");
+    QCOMPARE(loaded.value("topic").toString(), "false");
+    QCOMPARE(loaded.value("yes").toBool(), true);
+    QCOMPARE(loaded.value("no", true).toBool(), false);
 }
 
 QTEST_GUILESS_MAIN(TestSettingsSerializer)

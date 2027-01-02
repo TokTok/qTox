@@ -9,6 +9,7 @@
 
 #include <QList>
 #include <QObject>
+#include <QStringList>
 
 class MockSettings : public QObject, public ICoreSettings
 {
@@ -80,6 +81,21 @@ public:
         return {QNetworkProxy::ProxyType::NoProxy};
     }
 
+    QList<GroupId> getSavedGroups() const override
+    {
+        return savedGroups;
+    }
+    void setSavedGroups(const QList<GroupId>& groups)
+    {
+        savedGroups = groups;
+    }
+
+    QByteArray getGroupPassword(const GroupId& id) const override
+    {
+        std::ignore = id;
+        return {};
+    }
+
     SIGNAL_IMPL(MockSettings, enableIPv6Changed, bool enabled)
     SIGNAL_IMPL(MockSettings, forceTCPChanged, bool enabled)
     SIGNAL_IMPL(MockSettings, enableLanDiscoveryChanged, bool enabled)
@@ -91,4 +107,5 @@ private:
     QString addr;
     ProxyType type;
     quint16 port;
+    QList<GroupId> savedGroups;
 };
