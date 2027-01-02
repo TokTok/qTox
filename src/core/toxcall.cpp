@@ -113,8 +113,8 @@ ToxFriendCall::ToxFriendCall(uint32_t friendNum, bool VideoEnabled, CoreAV& av_,
     , cameraSource{cameraSource_}
 {
     connect(audioSource.get(), &IAudioSource::frameAvailable, &av_,
-            [&av_, friendNum](const int16_t* pcm, size_t samples, uint8_t chans, uint32_t rate) {
-                av_.sendCallAudio(friendNum, pcm, samples, chans, rate);
+            [&av_, friendNum](const QList<int16_t>& pcm, uint8_t chans, uint32_t rate) {
+                av_.sendCallAudio(friendNum, pcm, chans, rate);
             });
 
     audioSourceInvalid = connect(audioSource.get(), &IAudioSource::invalidated, this,
@@ -159,8 +159,8 @@ void ToxFriendCall::onAudioSourceInvalidated()
         return;
     }
     connect(newSrc.get(), &IAudioSource::frameAvailable, this,
-            [this](const int16_t* pcm, size_t samples, uint8_t chans, uint32_t rate) {
-                av->sendCallAudio(friendId, pcm, samples, chans, rate);
+            [this](const QList<int16_t>& pcm, uint8_t chans, uint32_t rate) {
+                av->sendCallAudio(friendId, pcm, chans, rate);
             });
     audioSource = std::move(newSrc);
 
@@ -209,12 +209,12 @@ ToxConferenceCall::ToxConferenceCall(const Conference& conference_, CoreAV& av_,
 
     // register audio
     connect(audioSource.get(), &IAudioSource::frameAvailable, this,
-            [this](const int16_t* pcm, size_t samples, uint8_t chans, uint32_t rate) {
+            [this](const QList<int16_t>& pcm, uint8_t chans, uint32_t rate) {
                 if (conference.getPeersCount() <= 1) {
                     return;
                 }
 
-                av->sendConferenceCallAudio(conference.getId(), pcm, samples, chans, rate);
+                av->sendConferenceCallAudio(conference.getId(), pcm, chans, rate);
             });
 
     connect(audioSource.get(), &IAudioSource::invalidated, this,
@@ -235,12 +235,12 @@ void ToxConferenceCall::onAudioSourceInvalidated()
         return;
     }
     connect(newSrc.get(), &IAudioSource::frameAvailable, this,
-            [this](const int16_t* pcm, size_t samples, uint8_t chans, uint32_t rate) {
+            [this](const QList<int16_t>& pcm, uint8_t chans, uint32_t rate) {
                 if (conference.getPeersCount() <= 1) {
                     return;
                 }
 
-                av->sendConferenceCallAudio(conference.getId(), pcm, samples, chans, rate);
+                av->sendConferenceCallAudio(conference.getId(), pcm, chans, rate);
             });
 
     audioSource = std::move(newSrc);

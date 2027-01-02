@@ -8,6 +8,7 @@
 
 #include "src/core/toxcall.h"
 
+#include <QList>
 #include <QMutex>
 #include <QObject>
 #include <QReadWriteLock>
@@ -49,11 +50,10 @@ public:
     bool isCallActive(const Friend* f) const;
     bool isCallActive(const Conference* c) const;
     bool isCallVideoEnabled(const Friend* f) const;
-    bool sendCallAudio(uint32_t callId, const int16_t* pcm, size_t samples, uint8_t chans,
-                       uint32_t rate) const;
+    bool sendCallAudio(uint32_t callId, const QList<int16_t>& pcm, uint8_t chans, uint32_t rate) const;
     void sendCallVideo(uint32_t callId, std::shared_ptr<VideoFrame> frame);
-    bool sendConferenceCallAudio(int conferenceNum, const int16_t* pcm, size_t samples,
-                                 uint8_t chans, uint32_t rate) const;
+    bool sendConferenceCallAudio(int conferenceNum, const QList<int16_t>& pcm, uint8_t chans,
+                                 uint32_t rate) const;
 
     VideoSource* getVideoSourceFromCall(int friendNum) const;
     void sendNoVideo();

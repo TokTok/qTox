@@ -335,8 +335,7 @@ void CoreAV::timeoutCall(uint32_t friendNum)
  * @param rate Audio sampling rate used in this frame.
  * @return False only on error, but not if there's nothing to send.
  */
-bool CoreAV::sendCallAudio(uint32_t callId, const int16_t* pcm, size_t samples, uint8_t chans,
-                           uint32_t rate) const
+bool CoreAV::sendCallAudio(uint32_t callId, const QList<int16_t>& pcm, uint8_t chans, uint32_t rate) const
 {
     const QReadLocker locker{&callsLock};
 
@@ -356,7 +355,8 @@ bool CoreAV::sendCallAudio(uint32_t callId, const int16_t* pcm, size_t samples, 
     Toxav_Err_Send_Frame err;
     int retries = 0;
     do {
-        if (!toxav_audio_send_frame(toxav.get(), callId, pcm, samples, chans, rate, &err)) {
+        if (!toxav_audio_send_frame(toxav.get(), callId, pcm.constData(), pcm.size() / chans, chans,
+                                    rate, &err)) {
             if (err == TOXAV_ERR_SEND_FRAME_SYNC) {
                 ++retries;
                 QThread::usleep(500);
@@ -594,8 +594,8 @@ void CoreAV::leaveConferenceCall(int conferenceNum)
     conferenceCalls.erase(conferenceNum);
 }
 
-bool CoreAV::sendConferenceCallAudio(int conferenceNum, const int16_t* pcm, size_t samples,
-                                     uint8_t chans, uint32_t rate) const
+bool CoreAV::sendConferenceCallAudio(int conferenceNum, const QList<int16_t>& pcm, uint8_t chans,
+                                     uint32_t rate) const
 {
     const QReadLocker locker{&callsLock};
 
@@ -608,7 +608,8 @@ bool CoreAV::sendConferenceCallAudio(int conferenceNum, const int16_t* pcm, size
         return true;
     }
 
-    if (toxav_group_send_audio(toxav_get_tox(toxav.get()), conferenceNum, pcm, samples, chans, rate)
+    if (toxav_group_send_audio(toxav_get_tox(toxav.get()), conferenceNum, pcm.constData(),
+                               pcm.size() / chans, chans, rate)
         != 0)
         qDebug() << "toxav_group_send_audio error";
 

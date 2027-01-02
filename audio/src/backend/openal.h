@@ -11,6 +11,7 @@
 
 #include "audio/iaudiocontrol.h"
 
+#include <QList>
 #include <QMutex>
 #include <QObject>
 #include <QTimer>
@@ -141,5 +142,5 @@ protected:
     QTimer voiceTimer;
     const qreal minInThreshold = 0.0;
     const qreal maxInThreshold = 0.4;
-    int16_t* inputBuffer = nullptr;
+    QList<int16_t> inputBuffer;
 };

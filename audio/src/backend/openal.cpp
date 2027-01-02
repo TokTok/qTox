@@ -409,7 +409,7 @@ bool OpenAL::initInput(const QString& deviceName, uint32_t channels)
         return false;
     }
 
-    inputBuffer = new int16_t[AUDIO_FRAME_SAMPLE_COUNT_TOTAL];
+    inputBuffer.resize(AUDIO_FRAME_SAMPLE_COUNT_TOTAL);
     setInputGain(settings.getAudioInGainDecibel());
     setInputThreshold(settings.getAudioThreshold());
 
@@ -585,8 +585,6 @@ void OpenAL::cleanupInput()
     } else {
         qCWarning(logcat::audio) << "Failed to close input";
     }
-
-    delete[] inputBuffer;
 }
 
 /**
@@ -655,9 +653,9 @@ void OpenAL::doInput()
         return;
     }
 
-    captureSamples(alInDev, inputBuffer, AUDIO_FRAME_SAMPLE_COUNT_PER_CHANNEL);
+    captureSamples(alInDev, inputBuffer.data(), AUDIO_FRAME_SAMPLE_COUNT_PER_CHANNEL);
 
-    applyGain(inputBuffer, AUDIO_FRAME_SAMPLE_COUNT_TOTAL, gainFactor);
+    applyGain(inputBuffer.data(), AUDIO_FRAME_SAMPLE_COUNT_TOTAL, gainFactor);
 
     auto volume = getVolume();
     if (volume >= inputThreshold) {
@@ -677,8 +675,7 @@ void OpenAL::doInput()
 
     // NOTE(sudden6): this loop probably doesn't scale too well with many sources
     for (auto* source : sources) {
-        emit source->frameAvailable(inputBuffer, AUDIO_FRAME_SAMPLE_COUNT_PER_CHANNEL,
-                                    inputChannels, AUDIO_SAMPLE_RATE);
+        emit source->frameAvailable(inputBuffer, inputChannels, AUDIO_SAMPLE_RATE);
     }
 }
 

@@ -108,6 +108,8 @@ private:
 
 private:
     std::unique_ptr<AvatarBroadcaster> avatarBroadcaster;
+    // Must outlive core. The core thread can bootstrap at any time.
+    std::unique_ptr<BootstrapNodeUpdater> bootstrapNodes;
     std::unique_ptr<Core> core;
     std::unique_ptr<CoreAV> coreAv;
     QString name;
@@ -117,7 +119,6 @@ private:
     bool isRemoved;
     bool encrypted = false;
     static QStringList profiles;
-    std::unique_ptr<BootstrapNodeUpdater> bootstrapNodes;
     Paths& paths;
     Settings& settings;
 };
